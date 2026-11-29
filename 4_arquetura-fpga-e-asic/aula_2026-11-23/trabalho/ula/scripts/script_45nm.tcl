@@ -3,7 +3,7 @@ set PROJECT_DIR [file normalize ${LOCAL_DIR}/..]
 set TECH_NAME   "45nm"
 set LIB_NAME    "slow_vdd1v0_basicCells"
 set RTL_PATH    ${PROJECT_DIR}/src
-set LIB_PATH    ${PROJECT_DIR}/library
+set LIB_PATH    ${PROJECT_DIR}/library/${TECH_NAME}
 
 # Define o nome do módulo de topo para a elaboração.
 set DESIGN_NAME "ula"
