@@ -1,0 +1,151 @@
+(DELAYFILE
+  (SDFVERSION  "OVI 3.0")
+  (DESIGN      "sequential")
+  (DATE        "Mon Nov 30 11:41:52 -03 2026")
+  (VENDOR      "Cadence, Inc.")
+  (PROGRAM     "Genus(TM) Synthesis Solution")
+  (VERSION     "23.18-s043_1")
+  (DIVIDER     .)
+  (VOLTAGE     ::1.32)
+  (PROCESS     "::1.0")
+  (TEMPERATURE ::0.0)
+  (TIMESCALE   1ps)
+
+  (CELL
+     (CELLTYPE "DFFHQX1")
+     (INSTANCE State_r_reg\[1\])
+     (DELAY
+        (ABSOLUTE
+         (PORT CK (::0.000))
+         (PORT D (::0.000))
+         (IOPATH CK Q (::57.800) (::61.500))
+        )
+     )
+     (TIMINGCHECK
+         (SETUPHOLD (posedge D) (posedge CK) (::21.400) (::-17.000))
+         (SETUPHOLD (negedge D) (posedge CK) (::11.100) (::-2.800))
+         (WIDTH (posedge CK) (::19.500))
+         (WIDTH (negedge CK) (::24.400))
+     )
+  )
+  (CELL
+     (CELLTYPE "NOR2XL")
+     (INSTANCE g307__2398)
+     (DELAY
+        (ABSOLUTE
+         (PORT A (::0.000))
+         (PORT B (::0.000))
+         (IOPATH A Y (::38.000) (::20.400))
+         (IOPATH B Y (::55.200) (::31.300))
+        )
+     )
+  )
+  (CELL
+     (CELLTYPE "DFFHQX1")
+     (INSTANCE State_r_reg\[0\])
+     (DELAY
+        (ABSOLUTE
+         (PORT CK (::0.000))
+         (PORT D (::0.000))
+         (IOPATH CK Q (::56.900) (::60.600))
+        )
+     )
+     (TIMINGCHECK
+         (SETUPHOLD (posedge D) (posedge CK) (::21.500) (::-17.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::13.600) (::-4.700))
+         (WIDTH (posedge CK) (::19.500))
+         (WIDTH (negedge CK) (::24.400))
+     )
+  )
+  (CELL
+     (CELLTYPE "AOI32X1")
+     (INSTANCE g309__5107)
+     (DELAY
+        (ABSOLUTE
+         (PORT A0 (::0.000))
+         (PORT A1 (::0.000))
+         (PORT A2 (::0.000))
+         (PORT B0 (::0.000))
+         (PORT B1 (::0.000))
+         (IOPATH A0 Y (::40.500) (::52.000))
+         (IOPATH A1 Y (::41.900) (::56.200))
+         (IOPATH A2 Y (::39.400) (::54.700))
+         (IOPATH B0 Y (::29.800) (::24.600))
+         (IOPATH B1 Y (::35.100) (::30.500))
+        )
+     )
+  )
+  (CELL
+     (CELLTYPE "AOI21XL")
+     (INSTANCE g308__6260)
+     (DELAY
+        (ABSOLUTE
+         (PORT A0 (::0.000))
+         (PORT A1 (::0.000))
+         (PORT B0 (::0.000))
+         (IOPATH A0 Y (::57.100) (::46.600))
+         (IOPATH A1 Y (::50.800) (::54.400))
+         (IOPATH B0 Y (::37.800) (::19.300))
+        )
+     )
+  )
+  (CELL
+     (CELLTYPE "XNOR2X1")
+     (INSTANCE g312__4319)
+     (DELAY
+        (ABSOLUTE
+         (PORT A (::0.000))
+         (PORT B (::0.000))
+         (IOPATH A Y (::43.600) (::44.700))
+         (IOPATH B Y (::37.400) (::41.000))
+        )
+     )
+  )
+  (CELL
+     (CELLTYPE "NAND3BXL")
+     (INSTANCE g310__8428)
+     (DELAY
+        (ABSOLUTE
+         (PORT AN (::0.000))
+         (PORT B (::0.000))
+         (PORT C (::0.000))
+         (IOPATH AN Y (::32.100) (::58.900))
+         (IOPATH B Y (::22.000) (::48.700))
+         (IOPATH C Y (::34.200) (::61.900))
+        )
+     )
+  )
+  (CELL
+     (CELLTYPE "MXI2XL")
+     (INSTANCE g311__5526)
+     (DELAY
+        (ABSOLUTE
+         (PORT A (::0.000))
+         (PORT B (::0.000))
+         (PORT S0 (::0.000))
+         (IOPATH A Y (::49.100) (::47.200))
+         (IOPATH B Y (::49.700) (::47.300))
+         (IOPATH S0 Y (::41.400) (::39.200))
+        )
+     )
+  )
+  (CELL
+     (CELLTYPE "INVXL")
+     (INSTANCE g313)
+     (DELAY
+        (ABSOLUTE
+         (PORT A (::0.000))
+         (IOPATH A Y (::20.600) (::19.000))
+        )
+     )
+  )
+  (CELL
+     (CELLTYPE "INVXL")
+     (INSTANCE g314)
+     (DELAY
+        (ABSOLUTE
+         (PORT A (::0.000))
+         (IOPATH A Y (::41.700) (::39.900))
+        )
+     )
+  ))

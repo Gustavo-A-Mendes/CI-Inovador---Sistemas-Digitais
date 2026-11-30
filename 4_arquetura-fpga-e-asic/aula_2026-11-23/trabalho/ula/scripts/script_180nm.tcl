@@ -1,17 +1,21 @@
 set LOCAL_DIR   [file dirname [file normalize [info script]]]
 set PROJECT_DIR [file normalize ${LOCAL_DIR}/..]
+
 set TECH_NAME   "180nm"
 set LIB_NAME    "osu018_stdcells"
-set RTL_PATH    ${PROJECT_DIR}/src
-set LIB_PATH    ${PROJECT_DIR}/library
-
-# Define o nome do módulo de topo para a elaboração.
-set DESIGN_NAME "ula"
-
 # Seleciona o arquivo Library que descreve as células da condição rápida.
 set LIB_FILE    ${LIB_NAME}.lib
-# Guarda o nome do único arquivo RTL usado neste exemplo.
-set FILE_LIST   ${DESIGN_NAME}.sv
+
+# Lê do ambiente (run.sh) se existir; caso contrário usa valor padrão (standalone)
+set DESIGN_NAME [expr {[info exists ::env(DESIGN_NAME)] ? $::env(DESIGN_NAME) : "ula"}]
+set FILE_LIST   [expr {[info exists ::env(FILE_LIST)]   ? $::env(FILE_LIST)   : "${DESIGN_NAME}.sv"}]
+set TOP_MODULE  $DESIGN_NAME
+
+set RTL_PATH    "${PROJECT_DIR}/src"
+set LIB_PATH    "${PROJECT_DIR}/library/${TECH_NAME}"
+set OUT_DIR     "${PROJECT_DIR}/outputs/${TECH_NAME}"
+set RPT_DIR     "${PROJECT_DIR}/reports/${TECH_NAME}"
+
 
 # ===== Esforço de síntese =====
 # Escolhe esforço alto para a síntese genérica da lógica RTL.
@@ -20,12 +24,6 @@ set SYN_EFFORT high
 set MAP_EFFORT high
 # Escolhe esforço alto para a otimização incremental da netlist.
 set OPT_EFFORT high
-
-# Guarda uma segunda cópia do nome do topo, reservada pelo template.
-set TOP_MODULE  $DESIGN_NAME
-
-set OUT_DIR ../outputs/${TECH_NAME}/
-set RPT_DIR ../reports/${TECH_NAME}/
 
 file mkdir $OUT_DIR
 file mkdir $RPT_DIR
@@ -42,7 +40,10 @@ if {![file exists "${LIB_PATH}/${LIB_FILE}"]} {
 set_db init_lib_search_path $LIB_PATH
 set_db library $LIB_FILE
 
-# 2. Leitura e elaboração do RTL:
+# 2. Validação, leitura e elaboração do RTL
+if {![file exists "${RTL_PATH}/${FILE_LIST}"]} {
+    error "ERRO: Arquivo RTL nao encontrado em ${RTL_PATH}/${FILE_LIST}"
+}
 read_hdl -sv $RTL_PATH/$FILE_LIST
 elaborate $TOP_MODULE
 check_design -unresolved

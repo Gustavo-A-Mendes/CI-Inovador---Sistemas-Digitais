@@ -1,0 +1,9 @@
+=== RESUMO PARA TABELA (100MHz) ===
+Net Area (um2)           : 31.1316
+Cell Area (um2)          : 142.6140
+Total Area (um2)         : 173.7456
+------------------------------------
+Ref NAND2X1 (um2)        : 1.0260
+Eq. Gates - Cell (GE)    : 139.0000
+Eq. Gates - Total (GE)   : 169.3427
+====================================

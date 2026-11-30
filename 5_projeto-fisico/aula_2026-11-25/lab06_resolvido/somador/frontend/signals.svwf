@@ -1,0 +1,84 @@
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+array unset createdGroup
+array set createdGroup {}
+set id [waveform add -signals [subst  {
+	{[format {:DUV.a_i[7:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.b_i[7:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.carry_i}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.carry_o}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.clk}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_0}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_1}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_2}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_3}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_4}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_5}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_6}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_7}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_8}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_9}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_10}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_11}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_12}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_13}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_14}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.n_15}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.rst_n}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {:DUV.sum_o[7:0]}]}
+	} ]]
+
+waveform xview limits 0 2000fs

@@ -1,0 +1,9 @@
+=== RESUMO PARA TABELA (500MHz) ===
+Net Area (um2)           : 53.1784
+Cell Area (um2)          : 190.4940
+Total Area (um2)         : 243.6724
+------------------------------------
+Ref NAND2X1 (um2)        : 1.0260
+Eq. Gates - Cell (GE)    : 185.6667
+Eq. Gates - Total (GE)   : 237.4975
+====================================
