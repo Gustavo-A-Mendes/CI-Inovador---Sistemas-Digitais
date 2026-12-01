@@ -6,9 +6,6 @@
 # Trava de segurança: aborta o script imediatamente, caso haja alguma falha
 set -euo pipefail
 
-#
-MODO="${1:-all}"
-
 # ===== 1. Variáveis Globais (exportadas para os scripts TCL filhos) =====
 
 # Define caminhos para pastas de interesse:
@@ -108,6 +105,8 @@ Opcoes disponiveis:
 EOF
 }
 
+
+MODO="${1:-}"
 # ===== 3. Seletor de Execução =====
 case "${MODO}" in
     -rtl|--rtl)
@@ -124,7 +123,7 @@ case "${MODO}" in
         run_synt "45nm" "${LIB_V_45NM}"
         run_synt "180nm" "${LIB_V_180NM}"
         ;;
-    -h|--help)
+    ""|-h|--help)
         mostrar_ajuda
         exit 0  # Sai com código 0 (sucesso), pois pedir ajuda não é um erro
         ;;
