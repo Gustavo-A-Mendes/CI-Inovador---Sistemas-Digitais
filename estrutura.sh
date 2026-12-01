@@ -40,10 +40,8 @@ set -euo pipefail
 # Pasta do projeto e nome do projeto
 # ------------------------------------------------------------------------------
 if [[ $# -ge 1 ]]; then
-    echo "Entrei aq"
     ROOT_DIR="$(cd "$1" && pwd)"
 else
-  echo "Entrei aq2"
     ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 fi
 PROJECT_NAME="$(basename "${ROOT_DIR}")"   # <- edite aqui se o nome for outro

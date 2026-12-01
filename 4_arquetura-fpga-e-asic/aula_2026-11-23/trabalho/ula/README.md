@@ -113,6 +113,76 @@ Ambos os scripts (`script_45nm.tcl` e `script_180nm.tcl`) operam em modo **Commo
 3. **Síntese em três estágios:** executa `syn_generic`, `syn_map` e `syn_opt` com esforço configurado em `high`.
 4. **Geração de relatórios e artefatos:** emite relatórios de área (`report_area`), potência (`report_power`) e portas (`report_gates`), além de exportar o netlist Verilog (`write_hdl`) e o arquivo SDF (`write_sdf`).
 
+Caso deseje reproduzir a síntese diretamente no prompt interativo do `genus`, os comandos exatos executados pelos scripts TCL são:
+
+**Para 45 nm (`scripts/script_45nm.tcl`):**
+
+```tcl
+file mkdir outputs/45nm reports/45nm
+
+# 1. Carregamento da biblioteca
+set_db init_lib_search_path library/45nm
+set_db library slow_vdd1v0_basicCells.lib
+
+# 2. Leitura e elaboração do RTL
+read_hdl -sv src/ula.sv
+elaborate ula
+check_design -unresolved
+
+# 3. Síntese lógica (Genérica -> Mapeamento -> Otimização)
+set_db syn_generic_effort high
+syn_generic
+set_db syn_map_effort high
+syn_map
+set_db syn_opt_effort high
+syn_opt
+
+# 4. Relatórios de área, potência e portas
+report_area  > reports/45nm/report_area_45nm.rpt
+report_power > reports/45nm/report_power_45nm.rpt
+report_gates > reports/45nm/report_gates_45nm.rpt
+
+# 5. Exportação do Verilog Netlist e SDF
+write_hdl > outputs/45nm/ula_netlist_45nm.v
+write_sdf > outputs/45nm/ula_atraso_45nm.sdf
+
+exit
+```
+
+**Para 180 nm (`scripts/script_180nm.tcl`):**
+
+```tcl
+file mkdir outputs/180nm reports/180nm
+
+# 1. Carregamento da biblioteca
+set_db init_lib_search_path library/180nm
+set_db library osu018_stdcells.lib
+
+# 2. Leitura e elaboração do RTL
+read_hdl -sv src/ula.sv
+elaborate ula
+check_design -unresolved
+
+# 3. Síntese lógica (Genérica -> Mapeamento -> Otimização)
+set_db syn_generic_effort high
+syn_generic
+set_db syn_map_effort high
+syn_map
+set_db syn_opt_effort high
+syn_opt
+
+# 4. Relatórios de área, potência e portas
+report_area  > reports/180nm/report_area_180nm.rpt
+report_power > reports/180nm/report_power_180nm.rpt
+report_gates > reports/180nm/report_gates_180nm.rpt
+
+# 5. Exportação do Verilog Netlist e SDF
+write_hdl > outputs/180nm/ula_netlist_180nm.v
+write_sdf > outputs/180nm/ula_atraso_180nm.sdf
+
+exit
+```
+
 #### Localização dos Netlists e Consulta aos Relatórios
 Após a síntese, os arquivos gerados ficam em:
 * **Netlists Verilog:**

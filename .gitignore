@@ -15,6 +15,7 @@ build/
 *.cmd*
 *.jou
 *.str
+*.history*
 
 # ==========================================
 # Icarus Verilog (iverilog) & GTKWave

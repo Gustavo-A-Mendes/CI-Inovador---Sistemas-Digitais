@@ -1,7 +1,7 @@
 (DELAYFILE
   (SDFVERSION  "OVI 3.0")
   (DESIGN      "somador")
-  (DATE        "Wed Nov 25 17:33:31 -03 2026")
+  (DATE        "Tue Dec 01 14:53:09 -03 2026")
   (VENDOR      "Cadence, Inc.")
   (PROGRAM     "Genus(TM) Synthesis Solution")
   (VERSION     "23.18-s043_1")
@@ -25,144 +25,162 @@
      )
      (TIMINGCHECK
          (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
-         (SETUPHOLD (posedge D) (posedge CK) (::86.900) (::-56.500))
-         (SETUPHOLD (negedge D) (posedge CK) (::53.400) (::-4.900))
+         (SETUPHOLD (posedge D) (posedge CK) (::89.900) (::-59.300))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.100))
          (WIDTH (negedge RN) (::63.500))
          (WIDTH (posedge CK) (::83.000))
          (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "DFFRHQX2LVT")
+     (CELLTYPE "DFFRHQX4LVT")
      (INSTANCE sum_temp_reg\[7\])
      (DELAY
         (ABSOLUTE
          (PORT RN (::0.000))
          (PORT CK (::0.000))
          (PORT D (::0.000))
-         (IOPATH RN Q () (::256.100))
-         (IOPATH CK Q (::349.100) (::343.600))
+         (IOPATH RN Q () (::151.100))
+         (IOPATH CK Q (::256.200) (::251.600))
         )
      )
      (TIMINGCHECK
-         (RECREM (posedge RN) (posedge CK) (::-45.100) (::63.400))
-         (SETUPHOLD (posedge D) (posedge CK) (::84.600) (::-58.000))
-         (SETUPHOLD (negedge D) (posedge CK) (::50.300) (::-6.600))
+         (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
+         (SETUPHOLD (posedge D) (posedge CK) (::90.800) (::-60.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.000))
          (WIDTH (negedge RN) (::63.500))
-         (WIDTH (posedge CK) (::73.200))
+         (WIDTH (posedge CK) (::83.000))
          (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "DFFRHQX1LVT")
+     (CELLTYPE "ADDFX1LVT")
+     (INSTANCE g512__2398)
+     (DELAY
+        (ABSOLUTE
+         (PORT A (::0.000))
+         (PORT B (::0.000))
+         (PORT CI (::0.000))
+         (IOPATH A CO (::243.900) (::217.600))
+         (IOPATH B CO (::242.900) (::214.800))
+         (IOPATH CI CO (::152.900) (::147.600))
+         (IOPATH A S (::279.900) (::246.300))
+         (IOPATH B S (::278.300) (::241.500))
+         (IOPATH CI S (::195.700) (::166.100))
+        )
+     )
+  )
+  (CELL
+     (CELLTYPE "DFFRHQX4LVT")
      (INSTANCE sum_temp_reg\[6\])
      (DELAY
         (ABSOLUTE
          (PORT RN (::0.000))
          (PORT CK (::0.000))
          (PORT D (::0.000))
-         (IOPATH RN Q () (::456.400))
-         (IOPATH CK Q (::517.900) (::542.100))
+         (IOPATH RN Q () (::151.100))
+         (IOPATH CK Q (::256.200) (::251.600))
         )
      )
      (TIMINGCHECK
-         (RECREM (posedge RN) (posedge CK) (::-46.100) (::63.400))
-         (SETUPHOLD (posedge D) (posedge CK) (::83.700) (::-59.000))
-         (SETUPHOLD (negedge D) (posedge CK) (::48.300) (::-7.700))
+         (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
+         (SETUPHOLD (posedge D) (posedge CK) (::90.800) (::-60.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.000))
          (WIDTH (negedge RN) (::63.500))
-         (WIDTH (posedge CK) (::68.400))
+         (WIDTH (posedge CK) (::83.000))
          (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "DFFRHQX1LVT")
-     (INSTANCE sum_temp_reg\[4\])
+     (CELLTYPE "ADDFX1LVT")
+     (INSTANCE g514__5107)
      (DELAY
         (ABSOLUTE
-         (PORT RN (::0.000))
-         (PORT CK (::0.000))
-         (PORT D (::0.000))
-         (IOPATH RN Q () (::456.400))
-         (IOPATH CK Q (::517.900) (::542.100))
-        )
-     )
-     (TIMINGCHECK
-         (RECREM (posedge RN) (posedge CK) (::-46.100) (::63.400))
-         (SETUPHOLD (posedge D) (posedge CK) (::83.700) (::-58.900))
-         (SETUPHOLD (negedge D) (posedge CK) (::48.300) (::-7.600))
-         (WIDTH (negedge RN) (::63.500))
-         (WIDTH (posedge CK) (::68.400))
-         (WIDTH (negedge CK) (::78.100))
-     )
-  )
-  (CELL
-     (CELLTYPE "OAI21X4LVT")
-     (INSTANCE g12068__2398)
-     (DELAY
-        (ABSOLUTE
-         (PORT A0 (::0.000))
-         (PORT A1 (::0.200))
-         (PORT B0 (::0.000))
-         (IOPATH A0 Y (::89.700) (::106.700))
-         (IOPATH A1 Y (::46.400) (::53.300))
-         (IOPATH B0 Y (::67.800) (::75.900))
+         (PORT A (::0.000))
+         (PORT B (::0.000))
+         (PORT CI (::0.000))
+         (IOPATH A CO (::246.200) (::220.200))
+         (IOPATH B CO (::245.200) (::217.500))
+         (IOPATH CI CO (::155.300) (::150.300))
+         (IOPATH A S (::279.900) (::246.300))
+         (IOPATH B S (::278.300) (::241.500))
+         (IOPATH CI S (::195.700) (::166.100))
         )
      )
   )
   (CELL
-     (CELLTYPE "DFFRHQX1LVT")
+     (CELLTYPE "DFFRHQX4LVT")
      (INSTANCE sum_temp_reg\[5\])
      (DELAY
         (ABSOLUTE
          (PORT RN (::0.000))
          (PORT CK (::0.000))
          (PORT D (::0.000))
-         (IOPATH RN Q () (::456.400))
-         (IOPATH CK Q (::517.900) (::542.100))
+         (IOPATH RN Q () (::151.100))
+         (IOPATH CK Q (::256.200) (::251.600))
         )
      )
      (TIMINGCHECK
-         (RECREM (posedge RN) (posedge CK) (::-46.100) (::63.400))
-         (SETUPHOLD (posedge D) (posedge CK) (::83.700) (::-59.000))
-         (SETUPHOLD (negedge D) (posedge CK) (::48.300) (::-7.700))
+         (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
+         (SETUPHOLD (posedge D) (posedge CK) (::90.800) (::-60.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.000))
          (WIDTH (negedge RN) (::63.500))
-         (WIDTH (posedge CK) (::68.400))
+         (WIDTH (posedge CK) (::83.000))
          (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "XNOR2X1LVT")
-     (INSTANCE g12072__5107)
+     (CELLTYPE "ADDFX1LVT")
+     (INSTANCE g516__6260)
      (DELAY
         (ABSOLUTE
          (PORT A (::0.000))
          (PORT B (::0.000))
-         (IOPATH A Y (::182.300) (::147.700))
-         (IOPATH B Y (::106.400) (::107.100))
+         (PORT CI (::0.000))
+         (IOPATH A CO (::246.200) (::220.200))
+         (IOPATH B CO (::245.200) (::217.500))
+         (IOPATH CI CO (::155.300) (::150.300))
+         (IOPATH A S (::279.900) (::246.300))
+         (IOPATH B S (::278.300) (::241.500))
+         (IOPATH CI S (::195.700) (::166.100))
         )
      )
   )
   (CELL
-     (CELLTYPE "CLKXOR2X1LVT")
-     (INSTANCE g12066__6260)
+     (CELLTYPE "DFFRHQX4LVT")
+     (INSTANCE sum_temp_reg\[4\])
      (DELAY
         (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::132.800) (::119.200))
-         (IOPATH B Y (::129.700) (::115.900))
+         (PORT RN (::0.000))
+         (PORT CK (::0.000))
+         (PORT D (::0.000))
+         (IOPATH RN Q () (::151.100))
+         (IOPATH CK Q (::256.200) (::251.600))
         )
+     )
+     (TIMINGCHECK
+         (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
+         (SETUPHOLD (posedge D) (posedge CK) (::90.800) (::-60.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.000))
+         (WIDTH (negedge RN) (::63.500))
+         (WIDTH (posedge CK) (::83.000))
+         (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "CLKXOR2X1LVT")
-     (INSTANCE g12067__4319)
+     (CELLTYPE "ADDFX1LVT")
+     (INSTANCE g518__4319)
      (DELAY
         (ABSOLUTE
          (PORT A (::0.000))
          (PORT B (::0.000))
-         (IOPATH A Y (::141.500) (::124.600))
-         (IOPATH B Y (::115.000) (::109.100))
+         (PORT CI (::0.000))
+         (IOPATH A CO (::246.200) (::220.200))
+         (IOPATH B CO (::245.200) (::217.500))
+         (IOPATH CI CO (::155.300) (::150.300))
+         (IOPATH A S (::279.900) (::246.300))
+         (IOPATH B S (::278.300) (::241.500))
+         (IOPATH CI S (::195.700) (::166.100))
         )
      )
   )
@@ -180,1027 +198,141 @@
      )
      (TIMINGCHECK
          (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
-         (SETUPHOLD (posedge D) (posedge CK) (::87.600) (::-57.100))
-         (SETUPHOLD (negedge D) (posedge CK) (::52.400) (::-4.200))
+         (SETUPHOLD (posedge D) (posedge CK) (::90.800) (::-60.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.000))
          (WIDTH (negedge RN) (::63.500))
          (WIDTH (posedge CK) (::83.000))
          (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "XNOR2X1LVT")
-     (INSTANCE g12069__8428)
+     (CELLTYPE "ADDFX1LVT")
+     (INSTANCE g520__8428)
      (DELAY
         (ABSOLUTE
          (PORT A (::0.000))
          (PORT B (::0.000))
-         (IOPATH A Y (::143.400) (::139.800))
-         (IOPATH B Y (::120.200) (::117.600))
+         (PORT CI (::0.000))
+         (IOPATH A CO (::246.200) (::220.200))
+         (IOPATH B CO (::245.200) (::217.500))
+         (IOPATH CI CO (::155.300) (::150.300))
+         (IOPATH A S (::279.900) (::246.300))
+         (IOPATH B S (::278.300) (::241.500))
+         (IOPATH CI S (::195.700) (::166.100))
         )
      )
   )
   (CELL
-     (CELLTYPE "CLKXOR2X1LVT")
-     (INSTANCE g12073__5526)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::143.200) (::140.000))
-         (IOPATH B Y (::129.200) (::115.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX6")
-     (INSTANCE g12074)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::46.600) (::41.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "DFFRHQX8")
+     (CELLTYPE "DFFRHQX4LVT")
      (INSTANCE sum_temp_reg\[2\])
      (DELAY
         (ABSOLUTE
          (PORT RN (::0.000))
          (PORT CK (::0.000))
          (PORT D (::0.000))
-         (IOPATH RN Q () (::147.900))
-         (IOPATH CK Q (::357.900) (::345.800))
+         (IOPATH RN Q () (::151.100))
+         (IOPATH CK Q (::256.200) (::251.600))
         )
      )
      (TIMINGCHECK
-         (RECREM (posedge RN) (posedge CK) (::-54.300) (::81.600))
-         (SETUPHOLD (posedge D) (posedge CK) (::142.400) (::-82.500))
-         (SETUPHOLD (negedge D) (posedge CK) (::84.600) (::0.700))
-         (WIDTH (negedge RN) (::102.500))
-         (WIDTH (posedge CK) (::156.200))
-         (WIDTH (negedge CK) (::131.800))
+         (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
+         (SETUPHOLD (posedge D) (posedge CK) (::90.800) (::-60.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.000))
+         (WIDTH (negedge RN) (::63.500))
+         (WIDTH (posedge CK) (::83.000))
+         (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "NOR2X6LVT")
-     (INSTANCE g12080__6783)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.200))
-         (IOPATH A Y (::78.900) (::66.600))
-         (IOPATH B Y (::33.500) (::27.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "OAI21X2LVT")
-     (INSTANCE g12075__3680)
-     (DELAY
-        (ABSOLUTE
-         (PORT A0 (::0.000))
-         (PORT A1 (::0.000))
-         (PORT B0 (::0.000))
-         (IOPATH A0 Y (::75.100) (::81.400))
-         (IOPATH A1 Y (::75.700) (::71.300))
-         (IOPATH B0 Y (::37.000) (::78.200))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X6LVT")
-     (INSTANCE g12076__1617)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.200))
-         (IOPATH A Y (::47.000) (::73.300))
-         (IOPATH B Y (::39.200) (::54.800))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "AOI211X4LVT")
-     (INSTANCE g12078__2802)
-     (DELAY
-        (ABSOLUTE
-         (PORT A0 (::0.000))
-         (PORT A1 (::0.200))
-         (PORT B0 (::0.200))
-         (PORT C0 (::0.200))
-         (IOPATH A0 Y (::85.100) (::73.800))
-         (IOPATH A1 Y (::87.300) (::80.900))
-         (IOPATH B0 Y (::81.000) (::58.500))
-         (IOPATH C0 Y (::89.900) (::74.200))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX4LVT")
-     (INSTANCE g12084)
+     (CELLTYPE "ADDFX1LVT")
+     (INSTANCE g522__5526)
      (DELAY
         (ABSOLUTE
          (PORT A (::0.000))
-         (IOPATH A Y (::40.300) (::34.900))
+         (PORT B (::0.000))
+         (PORT CI (::0.000))
+         (IOPATH A CO (::246.200) (::220.200))
+         (IOPATH B CO (::245.200) (::217.500))
+         (IOPATH CI CO (::155.300) (::150.300))
+         (IOPATH A S (::279.900) (::246.300))
+         (IOPATH B S (::278.300) (::241.500))
+         (IOPATH CI S (::195.700) (::166.100))
         )
      )
   )
   (CELL
-     (CELLTYPE "AOI21X2LVT")
-     (INSTANCE g12083__1705)
-     (DELAY
-        (ABSOLUTE
-         (PORT A0 (::0.000))
-         (PORT A1 (::0.000))
-         (PORT B0 (::0.000))
-         (IOPATH A0 Y (::71.000) (::78.500))
-         (IOPATH A1 Y (::83.100) (::79.300))
-         (IOPATH B0 Y (::80.600) (::49.300))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "OAI21X4LVT")
-     (INSTANCE g12081__5122)
-     (DELAY
-        (ABSOLUTE
-         (PORT A0 (::0.000))
-         (PORT A1 (::0.200))
-         (PORT B0 (::0.000))
-         (IOPATH A0 Y (::63.800) (::83.000))
-         (IOPATH A1 Y (::78.800) (::75.700))
-         (IOPATH B0 Y (::50.800) (::75.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "DFFRHQX8")
+     (CELLTYPE "DFFRHQX4LVT")
      (INSTANCE sum_temp_reg\[1\])
      (DELAY
         (ABSOLUTE
          (PORT RN (::0.000))
          (PORT CK (::0.000))
          (PORT D (::0.000))
-         (IOPATH RN Q () (::147.900))
-         (IOPATH CK Q (::357.900) (::345.800))
+         (IOPATH RN Q () (::151.100))
+         (IOPATH CK Q (::256.200) (::251.600))
         )
      )
      (TIMINGCHECK
-         (RECREM (posedge RN) (posedge CK) (::-54.300) (::81.600))
-         (SETUPHOLD (posedge D) (posedge CK) (::151.700) (::-91.300))
-         (SETUPHOLD (negedge D) (posedge CK) (::87.500) (::-1.800))
-         (WIDTH (negedge RN) (::102.500))
-         (WIDTH (posedge CK) (::156.200))
-         (WIDTH (negedge CK) (::131.800))
+         (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
+         (SETUPHOLD (posedge D) (posedge CK) (::90.800) (::-60.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.000))
+         (WIDTH (negedge RN) (::63.500))
+         (WIDTH (posedge CK) (::83.000))
+         (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "NAND2X6LVT")
-     (INSTANCE g12085__8246)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.200))
-         (IOPATH A Y (::46.300) (::57.600))
-         (IOPATH B Y (::34.600) (::68.500))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X4LVT")
-     (INSTANCE g12086__7098)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.000))
-         (IOPATH A Y (::59.600) (::46.800))
-         (IOPATH B Y (::42.300) (::39.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X6LVT")
-     (INSTANCE g12087__6131)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.000))
-         (IOPATH A Y (::33.600) (::61.200))
-         (IOPATH B Y (::45.100) (::57.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKXOR2X8LVT")
-     (INSTANCE g12089__1881)
+     (CELLTYPE "ADDFX1LVT")
+     (INSTANCE g524__6783)
      (DELAY
         (ABSOLUTE
          (PORT A (::0.000))
          (PORT B (::0.000))
-         (IOPATH A Y (::250.400) (::224.400))
-         (IOPATH B Y (::195.300) (::198.800))
+         (PORT CI (::0.000))
+         (IOPATH A CO (::246.200) (::220.200))
+         (IOPATH B CO (::245.200) (::217.500))
+         (IOPATH CI CO (::155.800) (::150.300))
+         (IOPATH A S (::279.900) (::246.300))
+         (IOPATH B S (::278.300) (::241.500))
+         (IOPATH CI S (::196.200) (::166.100))
         )
      )
   )
   (CELL
-     (CELLTYPE "CLKINVX2")
-     (INSTANCE g12091)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::72.000) (::59.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "OAI31X2LVT")
-     (INSTANCE g12088__5115)
-     (DELAY
-        (ABSOLUTE
-         (PORT A0 (::0.000))
-         (PORT A1 (::0.000))
-         (PORT A2 (::0.000))
-         (PORT B0 (::0.000))
-         (IOPATH A0 Y (::145.000) (::133.300))
-         (IOPATH A1 Y (::116.700) (::87.300))
-         (IOPATH A2 Y (::117.700) (::81.700))
-         (IOPATH B0 Y (::53.600) (::103.500))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "OAI21X4LVT")
-     (INSTANCE g12097__7482)
-     (DELAY
-        (ABSOLUTE
-         (PORT A0 (::0.200))
-         (PORT A1 (::0.200))
-         (PORT B0 (::0.200))
-         (IOPATH A0 Y (::64.100) (::73.900))
-         (IOPATH A1 Y (::67.400) (::70.700))
-         (IOPATH B0 Y (::40.500) (::65.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X2LVT")
-     (INSTANCE g12092__4733)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::84.900) (::49.200))
-         (IOPATH B Y (::86.500) (::46.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X8LVT")
-     (INSTANCE g12094__6161)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.000))
-         (IOPATH A Y (::38.900) (::75.700))
-         (IOPATH B Y (::45.100) (::65.200))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR3X4LVT")
-     (INSTANCE g12093__9315)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (PORT C (::0.000))
-         (IOPATH A Y (::104.500) (::75.700))
-         (IOPATH B Y (::85.200) (::42.200))
-         (IOPATH C Y (::77.000) (::35.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X2LVT")
-     (INSTANCE g12095__9945)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::91.900) (::97.400))
-         (IOPATH B Y (::51.400) (::74.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "DFFRHQX8")
+     (CELLTYPE "DFFRHQX4LVT")
      (INSTANCE sum_temp_reg\[0\])
      (DELAY
         (ABSOLUTE
          (PORT RN (::0.000))
          (PORT CK (::0.000))
          (PORT D (::0.000))
-         (IOPATH RN Q () (::147.900))
-         (IOPATH CK Q (::357.900) (::345.800))
+         (IOPATH RN Q () (::151.100))
+         (IOPATH CK Q (::256.200) (::251.600))
         )
      )
      (TIMINGCHECK
-         (RECREM (posedge RN) (posedge CK) (::-54.300) (::81.600))
-         (SETUPHOLD (posedge D) (posedge CK) (::155.800) (::-95.200))
-         (SETUPHOLD (negedge D) (posedge CK) (::100.700) (::-12.900))
-         (WIDTH (negedge RN) (::102.500))
-         (WIDTH (posedge CK) (::156.200))
-         (WIDTH (negedge CK) (::131.800))
+         (RECREM (posedge RN) (posedge CK) (::-37.900) (::58.400))
+         (SETUPHOLD (posedge D) (posedge CK) (::90.800) (::-60.100))
+         (SETUPHOLD (negedge D) (posedge CK) (::54.900) (::-6.000))
+         (WIDTH (negedge RN) (::63.500))
+         (WIDTH (posedge CK) (::83.000))
+         (WIDTH (negedge CK) (::78.100))
      )
   )
   (CELL
-     (CELLTYPE "NOR2X6LVT")
-     (INSTANCE g12098__2883)
+     (CELLTYPE "ADDFX1LVT")
+     (INSTANCE g526__3680)
      (DELAY
         (ABSOLUTE
          (PORT A (::0.000))
          (PORT B (::0.000))
-         (IOPATH A Y (::58.200) (::39.900))
-         (IOPATH B Y (::48.600) (::40.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX1")
-     (INSTANCE g12103)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::96.400) (::115.500))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX2")
-     (INSTANCE g12102)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::65.700) (::60.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX3LVT")
-     (INSTANCE g12109)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::45.900) (::36.800))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X6LVT")
-     (INSTANCE g12100__2346)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::52.200) (::46.100))
-         (IOPATH B Y (::45.900) (::40.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "XNOR2X1")
-     (INSTANCE g12096__1666)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::317.100) (::285.700))
-         (IOPATH B Y (::184.800) (::190.500))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "OR2X1LVT")
-     (INSTANCE g12106__7410)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::99.500) (::110.300))
-         (IOPATH B Y (::84.200) (::106.500))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X2LVT")
-     (INSTANCE g12099__6417)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::42.600) (::70.800))
-         (IOPATH B Y (::45.500) (::80.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "AOI21X4LVT")
-     (INSTANCE g12104__5477)
-     (DELAY
-        (ABSOLUTE
-         (PORT A0 (::0.000))
-         (PORT A1 (::0.000))
-         (PORT B0 (::0.000))
-         (IOPATH A0 Y (::66.700) (::76.600))
-         (IOPATH A1 Y (::58.200) (::66.600))
-         (IOPATH B0 Y (::69.300) (::51.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X6LVT")
-     (INSTANCE g12105__2398)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.000))
-         (IOPATH A Y (::43.400) (::59.500))
-         (IOPATH B Y (::34.400) (::53.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X6LVT")
-     (INSTANCE g12107__5107)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.200))
-         (IOPATH A Y (::62.500) (::48.000))
-         (IOPATH B Y (::50.400) (::44.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X8LVT")
-     (INSTANCE g12101__6260)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.000))
-         (IOPATH A Y (::42.800) (::67.300))
-         (IOPATH B Y (::34.900) (::66.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X2")
-     (INSTANCE g12124__4319)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::110.400) (::94.300))
-         (IOPATH B Y (::81.200) (::67.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "AND2X1")
-     (INSTANCE g12114__8428)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::159.900) (::114.500))
-         (IOPATH B Y (::182.100) (::137.700))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X4LVT")
-     (INSTANCE g12110__5526)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::40.900) (::63.500))
-         (IOPATH B Y (::47.400) (::62.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX2")
-     (INSTANCE g12108)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::63.000) (::78.700))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X1")
-     (INSTANCE g12113__6783)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::160.400) (::114.600))
-         (IOPATH B Y (::147.400) (::119.800))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX6LVT")
-     (INSTANCE g12118)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::26.900) (::35.300))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X4HVT")
-     (INSTANCE g12115__3680)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::93.400) (::162.200))
-         (IOPATH B Y (::49.800) (::118.300))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X8LVT")
-     (INSTANCE g12117__1617)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::34.400) (::59.500))
-         (IOPATH B Y (::32.100) (::54.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "OR2X1")
-     (INSTANCE g12112__2802)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::152.500) (::178.000))
-         (IOPATH B Y (::117.400) (::155.400))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2BX4")
-     (INSTANCE g12123__1705)
-     (DELAY
-        (ABSOLUTE
-         (PORT AN (::0.000))
-         (PORT B (::0.000))
-         (IOPATH AN Y (::192.600) (::188.900))
-         (IOPATH B Y (::100.500) (::93.700))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX2LVT")
-     (INSTANCE g12128)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::43.000) (::53.800))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "OR2X6LVT")
-     (INSTANCE g12116__5122)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::94.100) (::118.900))
-         (IOPATH B Y (::96.300) (::117.200))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X4LVT")
-     (INSTANCE g12119__8246)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::74.000) (::69.600))
-         (IOPATH B Y (::74.900) (::50.200))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X4LVT")
-     (INSTANCE g12120__7098)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::55.600) (::74.800))
-         (IOPATH B Y (::53.000) (::70.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X4LVT")
-     (INSTANCE g12111__6131)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::74.900) (::68.800))
-         (IOPATH B Y (::69.600) (::64.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X8LVT")
-     (INSTANCE g12121__1881)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::73.600) (::50.600))
-         (IOPATH B Y (::59.500) (::53.000))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X4LVT")
-     (INSTANCE g12126__5115)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.200))
-         (IOPATH A Y (::75.000) (::54.800))
-         (IOPATH B Y (::71.400) (::55.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX2LVT")
-     (INSTANCE g12140)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::66.700) (::76.700))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "XNOR2XLLVT")
-     (INSTANCE g12122__7482)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::232.200) (::218.100))
-         (IOPATH B Y (::191.400) (::189.400))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX6HVT")
-     (INSTANCE g12130)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::89.000) (::90.800))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX16LVT")
-     (INSTANCE g12143)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (IOPATH A Y (::42.400) (::48.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X8LVT")
-     (INSTANCE g12136__4733)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (PORT B (::0.200))
-         (IOPATH A Y (::65.600) (::48.700))
-         (IOPATH B Y (::57.100) (::42.800))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX4LVT")
-     (INSTANCE g12144)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::53.900) (::66.400))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX6")
-     (INSTANCE g12139)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::56.300) (::68.300))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX6HVT")
-     (INSTANCE g12141)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::77.300) (::109.500))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX2")
-     (INSTANCE g12129)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::95.200) (::91.800))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX16LVT")
-     (INSTANCE g12142)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (IOPATH A Y (::41.300) (::46.400))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X8LVT")
-     (INSTANCE g12131__6161)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::97.500) (::133.100))
-         (IOPATH B Y (::91.000) (::123.000))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X4")
-     (INSTANCE g12132__9315)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::151.800) (::216.200))
-         (IOPATH B Y (::147.100) (::201.200))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X6HVT")
-     (INSTANCE g12146__9945)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::221.800) (::219.100))
-         (IOPATH B Y (::200.600) (::207.000))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X8LVT")
-     (INSTANCE g12134__2883)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::99.800) (::137.400))
-         (IOPATH B Y (::93.300) (::127.400))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X4")
-     (INSTANCE g12133__2346)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::151.500) (::214.700))
-         (IOPATH B Y (::146.800) (::199.600))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X8LVT")
-     (INSTANCE g12138__1666)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::102.600) (::143.800))
-         (IOPATH B Y (::96.100) (::133.800))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKAND2X3LVT")
-     (INSTANCE g12135__7410)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::170.300) (::178.500))
-         (IOPATH B Y (::160.600) (::167.700))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X8LVT")
-     (INSTANCE g12145__6417)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::111.100) (::113.000))
-         (IOPATH B Y (::99.700) (::101.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X8LVT")
-     (INSTANCE g12150__5477)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::129.200) (::123.200))
-         (IOPATH B Y (::118.000) (::111.400))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X6")
-     (INSTANCE g12149__2398)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::175.000) (::166.300))
-         (IOPATH B Y (::160.800) (::155.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X8LVT")
-     (INSTANCE g12147__5107)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::117.400) (::116.800))
-         (IOPATH B Y (::106.100) (::104.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NAND2X8LVT")
-     (INSTANCE g12137__6260)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::98.200) (::134.400))
-         (IOPATH B Y (::91.700) (::124.300))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X8LVT")
-     (INSTANCE g12151__4319)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::132.600) (::125.200))
-         (IOPATH B Y (::121.500) (::113.500))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X8LVT")
-     (INSTANCE g12148__8428)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::124.600) (::120.700))
-         (IOPATH B Y (::113.300) (::108.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "NOR2X8LVT")
-     (INSTANCE g12152__5526)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A Y (::131.500) (::125.000))
-         (IOPATH B Y (::120.400) (::113.200))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX16")
-     (INSTANCE g12153)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (IOPATH A Y (::111.600) (::124.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX16")
-     (INSTANCE g12154)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (IOPATH A Y (::111.600) (::124.100))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "CLKINVX20LVT")
-     (INSTANCE g12155)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.200))
-         (IOPATH A Y (::74.800) (::81.300))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "INVX1LVT")
-     (INSTANCE fopt)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (IOPATH A Y (::77.000) (::69.200))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "ADDHX1LVT")
-     (INSTANCE g12166__6783)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A CO (::93.100) (::89.700))
-         (IOPATH B CO (::85.600) (::52.700))
-         (IOPATH A S (::136.000) (::163.200))
-         (IOPATH B S (::120.900) (::106.900))
-        )
-     )
-  )
-  (CELL
-     (CELLTYPE "ADDHX4")
-     (INSTANCE g12168__3680)
-     (DELAY
-        (ABSOLUTE
-         (PORT A (::0.000))
-         (PORT B (::0.000))
-         (IOPATH A CO (::187.300) (::128.500))
-         (IOPATH B CO (::191.100) (::153.400))
-         (IOPATH A S (::273.300) (::256.500))
-         (IOPATH B S (::195.900) (::242.400))
+         (PORT CI (::0.000))
+         (IOPATH A CO (::246.200) (::220.200))
+         (IOPATH B CO (::245.200) (::217.500))
+         (IOPATH CI CO (::236.400) (::217.700))
+         (IOPATH A S (::279.900) (::246.300))
+         (IOPATH B S (::278.300) (::241.500))
+         (IOPATH CI S (::270.600) (::228.500))
         )
      )
   ))
