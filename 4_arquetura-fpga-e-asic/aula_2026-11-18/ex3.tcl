@@ -8,7 +8,10 @@
 set nome_arquivo "arquivo_teste"
 set linha_teste "Arquitetura FPGA ASIC Inovador Circuito Integrado VLSI Microelectronics CMOS System-Verilog"
 
-puts "Criando novo arquivo..."
+puts "\nLinha Original:"
+puts $linha_teste
+
+puts "\nCriando novo arquivo..."
 set fp [open "$nome_arquivo.txt" w]
 puts "\nArquivo \"$nome_arquivo\" criado!"
 
@@ -16,6 +19,7 @@ puts "\nEscrevendo linha..."
 puts $fp $linha_teste
 close $fp
 
+puts "\n${nome_arquivo} atualizado com sucesso!"
 
 puts "\nLendo arquivo \"$nome_arquivo\"..."
 set fp [open "$nome_arquivo.txt" r]
@@ -26,4 +30,5 @@ puts "\nLinha lida: \n$dados"
 
 set dados_sorted [lsort -dictionary $dados]
 
-puts "\nLinha ordenada, alfabeticamente: \n$dados_sorted"
+puts "\nLinha ordenada alfabeticamente: \n$dados_sorted"
+puts ""
