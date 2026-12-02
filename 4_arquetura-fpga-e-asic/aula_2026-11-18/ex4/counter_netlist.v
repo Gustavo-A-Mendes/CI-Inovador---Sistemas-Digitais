@@ -3,10 +3,19 @@
 // Generated on: Nov 10 2026 13:55:48 -03 (Nov 10 2026 16:55:48 UTC)
 
 // Verification Directory fv/counter 
+/*
+     testando uma parada1
+*/
 
-module counter(clk, m, rst, count);
+/* testando uma parada2
+*/
+
+/* testando uma parada3 */
+
+/* testando uma parada4
+*/ module counter(clk, m, rst, count); //Testando um negócio /* asdasd */
   input clk, m, rst;
-  output [15:0] count;
+  output [15:0] count, [7:0] test_q;
   wire clk, m, rst;
   wire [15:0] count;
   wire UNCONNECTED, UNCONNECTED0, UNCONNECTED1, UNCONNECTED2,
