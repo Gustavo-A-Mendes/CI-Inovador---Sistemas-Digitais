@@ -5,23 +5,28 @@
 # Cria a ramificação de pastas da pasta projeto:
 #
 #   <projeto>/
+#   ├── libraries/               
+#   │   ├── lef/                
+#   │   ├── timing/             arquivos .lib
+#   │   └── verilog/            arquivos .v
 #   ├── frontend/               
 #   │   ├── sources/            arquivos RTL
 #   │   ├── tests/              arquivos de teste
-#   │   └── work/               diretório para executar comandos (arquivos "lixo" serão gerados aqui)
+#   │   ├── scripts/            arquivos de teste
+#   │   └── work/               diretório para executar a simulação RTL
 #   └── backend/                
 #       ├── layout/
-#           ├── constraints/    arquivo de restrições (.sdc)
-#           ├── deliverables/   arquivos gerados pela síntese (Ex.: netlist e atraso)
-#           ├── reports/        relatórios
-#           ├── work/
-#           └── scripts/        arquivos de automação (.sh|.tcl)
-#               └── common/     
+#       │   ├── constraints/    arquivo de restrições (.sdc)
+#       │   ├── deliverables/   arquivos gerados pela síntese (Ex.: netlist e atraso)
+#       │   ├── reports/        relatórios
+#       │   ├── work/           
+#       │   └── scripts/        arquivos de automação (.sh|.tcl)
+#       │       └── common/     
 #       └── synthesis/
 #           ├── constraints/
 #           ├── deliverables/
 #           ├── reports/
-#           ├── work/
+#           ├── work/           diretório para executar a síntese e a simulação GLS
 #           └── scripts/
 #               └── common/     
 #
@@ -39,40 +44,53 @@ set -euo pipefail
 # ------------------------------------------------------------------------------
 # Pasta do projeto e nome do projeto
 # ------------------------------------------------------------------------------
+# Pega o primeiro argumento passado no terminal como nome do projeto
+PROJECT_NAME="${1:-}"
+
+# Validação de segurança: garante que o usuário informou o nome do projeto
+if [[ -z "$PROJECT_NAME" ]]; then
+    echo "Uso: $(basename "$0") <nome_do_projeto>"
+    exit 1
+fi
+
+# Alerta de segurança: evita sobrescrever arquivos de um projeto que já existe
+if [[ -d "$PROJECT_NAME" ]]; then
+    echo "Erro: a pasta '$PROJECT_NAME' já existe. Abortando para evitar sobrescrita."
+    exit 1
+fi
+
+echo "Criando estrutura do projeto: $PROJECT_NAME"
 # if [[ $# -ge 1 ]]; then
-#     ROOT_DIR="$(cd "$1" && pwd)"
+#     PROJECT_NAME="$(cd "$1" && pwd)"
 # else
-#     ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+#     PROJECT_NAME="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # fi
-ROOT_DIR="$(pwd)"
-PROJECT_NAME="$(basename "${ROOT_DIR}")"   # <- edite aqui se o nome for outro
 
 FORCE="${FORCE:-0}"
 
 DIRECTORIES=(
-    "frontend/sources"
-    "frontend/tests"
-    "frontend/work"
-    "backend/layout"
     "backend/layout/constraints"
     "backend/layout/deliverables"
     "backend/layout/reports"
-    "backend/layout/scripts"
     "backend/layout/scripts/common"
     "backend/layout/work"
-    "backend/synthesis"
     "backend/synthesis/constraints"
     "backend/synthesis/deliverables"
     "backend/synthesis/reports"
-    "backend/synthesis/scripts"
     "backend/synthesis/scripts/common"
     "backend/synthesis/work"
+    "frontend/sources"
+    "frontend/tests"
+    "frontend/scripts"
+    "frontend/work"
+    "libraries/lef"
+    "libraries/timing"
+    "libraries/verilog"
 )
 
 echo "Projeto : ${PROJECT_NAME}"
-echo "Pasta   : ${ROOT_DIR}"
-if [[ ! -d "${ROOT_DIR}/frontend" ]]; then
-    echo "AVISO   : pasta 'frontend' não encontrada em ${ROOT_DIR}"
+if [[ ! -d "${PROJECT_NAME}/frontend" ]]; then
+    echo "AVISO   : pasta 'frontend' não encontrada em ${PROJECT_NAME}"
 fi
 
 # ------------------------------------------------------------------------------
@@ -81,7 +99,7 @@ fi
 echo
 echo "Criando pastas..."
 for directory in "${DIRECTORIES[@]}"; do
-    mkdir -p "${ROOT_DIR}/${directory}"
+    mkdir -p "${PROJECT_NAME}/${directory}"
     echo "  ${directory}"
 done
 
@@ -90,10 +108,10 @@ done
 # ------------------------------------------------------------------------------
 can_write() {
     if [[ -e "$1" && "${FORCE}" != "1" ]]; then
-        echo "  [já existe, mantido] ${1#"${ROOT_DIR}"/}"
+        echo "  [já existe, mantido] ${1#"${PROJECT_NAME}"/}"
         return 1
     fi
-    echo "  [criado] ${1#"${ROOT_DIR}"/}"
+    echo "  [criado] ${1#"${PROJECT_NAME}"/}"
     return 0
 }
 
@@ -102,7 +120,7 @@ can_write() {
 # pastas que ficaram vazias.
 # ------------------------------------------------------------------------------
 for directory in "${DIRECTORIES[@]}"; do
-    target="${ROOT_DIR}/${directory}"
+    target="${PROJECT_NAME}/${directory}"
     if [[ -z "$(ls -A "${target}")" ]]; then
         cat > "${target}/.gitkeep" <<EOF
 Pasta: ${directory}
@@ -113,4 +131,3 @@ done
 
 echo
 echo "Estrutura criada com sucesso!"
-echo "Backend em: ${BACKEND_DIR}"
