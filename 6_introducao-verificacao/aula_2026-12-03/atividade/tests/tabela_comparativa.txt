@@ -1,0 +1,19 @@
+===== TABELA DO TB_COUNTER_ASSERTIONS =====
+
+======================================
+Total de testes               : 1000
+Total PASS                    : 1000
+Total FAIL                    : 0
+Total de resets (Ativo)       : 100
+Total de resets (Desativado)  : 0
+Transicoes (15 -> 0)          : 25
+Estados distintos exercitados : 16 / 16
+Taxa de aprovacao             : 100%
+======================================
+
+===== TABELA DO TB_COUNTER_ASSERTIONS =====
+
+======================================
+Verificacoes aprovadas (PASS) : 59
+Propriedades violadas  (FAIL) : 0
+======================================

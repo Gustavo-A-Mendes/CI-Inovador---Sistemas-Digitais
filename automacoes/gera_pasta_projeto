@@ -1,0 +1,194 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# estrutura_projeto.sh
+#
+# Cria a ramificação de pastas da pasta projeto:
+#
+#   <projeto>/
+#   ├── libraries/               
+#   │   ├── lef/                
+#   │   ├── timing/             arquivos .lib
+#   │   └── verilog/            arquivos .v
+#   ├── frontend/               
+#   │   ├── sources/            arquivos RTL
+#   │   ├── tests/              arquivos de teste
+#   │   ├── scripts/            arquivos de teste
+#   │   └── work/               diretório para executar comandos (arquivos "lixo" serão gerados aqui)
+#   └── backend/                
+#       ├── layout/
+#           ├── constraints/    arquivo de restrições (.sdc)
+#           ├── deliverables/   arquivos gerados pela síntese (Ex.: netlist e atraso)
+#           ├── reports/        relatórios
+#           ├── work/
+#           └── scripts/        arquivos de automação (.sh|.tcl)
+#               └── common/     
+#       └── synthesis/
+#           ├── constraints/
+#           ├── deliverables/
+#           ├── reports/
+#           ├── work/
+#           └── scripts/
+#               └── common/     
+#
+#   <projeto>/
+#   ├── build/               
+#   ├── libraries/               
+#   │   ├── lef/                
+#   │   ├── timing/             arquivos .lib
+#   │   └── verilog/            arquivos .v
+#   ├── scripts/               
+#   ├── outputs/               
+#   ├── sources/               
+#   └── tests/                
+#
+# USO:
+#   bash criar_estrutura.sh                  -> usa a pasta onde o script está salvo
+#   bash criar_estrutura.sh /caminho/projeto -> usa a pasta informada
+#
+# O nome do projeto é o nome da pasta (ex.: multiplierFSM).
+#
+# Arquivos que já existem NÃO são sobrescritos (para não perder suas edições).
+# Para sobrescrever tudo:  FORCE=1 bash criar_estrutura.sh
+# ==============================================================================
+set -euo pipefail
+
+usage() {
+    cat >&2 <<EOF
+Uso: $(basename "$0") [-s|--simple] <nome_do_projeto>
+
+Opções:
+  -s, --simple    Cria a estrutura simplificada (build, libraries, scripts, outputs, sources, tests)
+  -h, --help      Exibe esta ajuda
+EOF
+}
+
+# ------------------------------------------------------------------------------
+# Leitura de argumentos e flags
+# ------------------------------------------------------------------------------
+SIMPLE_MODE=0
+PROJECT_NAME=""
+
+# Validação de segurança: garante que o usuário informou o nome do projeto
+if [[ -z "$PROJECT_NAME" ]]; then
+    echo "Uso: $(basename "$0") <nome_do_projeto>"
+    exit 1
+fi
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -s|--simple)
+            SIMPLE_MODE=1
+            shift
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        -*)
+            echo "Erro: opção desconhecida '$1'." >&2
+            usage
+            exit 1
+            ;;
+        *)
+            if [[ -n "$PROJECT_NAME" ]]; then
+                echo "Erro: argumento extra inesperado '$1'." >&2
+                usage
+                exit 1
+            fi
+            PROJECT_NAME="$1"
+            shift
+            ;;
+    esac
+done
+
+# Validação de segurança: garante que o usuário informou o nome do projeto
+if [[ -z "$PROJECT_NAME" ]]; then
+    echo "Erro: informe o nome do projeto." >&2
+    usage
+    exit 1
+fi
+
+# Alerta de segurança: evita sobrescrever arquivos de um projeto que já existe
+if [[ -d "$PROJECT_NAME" ]]; then
+    echo "Erro: a pasta '$PROJECT_NAME' já existe. Abortando para evitar sobrescrita." >&2
+    exit 1
+fi
+
+FORCE="${FORCE:-0}"
+
+if [[ "$SIMPLE_MODE" -eq 1 ]]; then
+    MODE_LABEL="simples"
+    DIRECTORIES=(
+        "build"
+        "libraries/lef"
+        "libraries/timing"
+        "libraries/verilog"
+        "outputs"
+        "scripts"
+        "sources"
+        "tests"
+    )
+else
+    MODE_LABEL="completa"
+    DIRECTORIES=(
+        "backend/layout/constraints"
+        "backend/layout/deliverables"
+        "backend/layout/reports"
+        "backend/layout/scripts/common"
+        "backend/layout/work"
+        "backend/synthesis/constraints"
+        "backend/synthesis/deliverables"
+        "backend/synthesis/reports"
+        "backend/synthesis/scripts/common"
+        "backend/synthesis/work"
+        "frontend/sources"
+        "frontend/tests"
+        "frontend/scripts"
+        "frontend/work"
+        "libraries/lef"
+        "libraries/timing"
+        "libraries/verilog"
+    )
+fi
+
+echo "Projeto : ${PROJECT_NAME}"
+echo "Modo    : ${MODE_LABEL}"
+
+# ------------------------------------------------------------------------------
+# Cria as pastas
+# ------------------------------------------------------------------------------
+echo
+echo "Criando pastas..."
+for directory in "${DIRECTORIES[@]}"; do
+    mkdir -p "${PROJECT_NAME}/${directory}"
+    echo "  ${directory}"
+done
+
+# ------------------------------------------------------------------------------
+# Auxiliar: devolve sucesso se o arquivo pode ser escrito
+# ------------------------------------------------------------------------------
+can_write() {
+    if [[ -e "$1" && "${FORCE}" != "1" ]]; then
+        echo "  [já existe, mantido] ${1#"${PROJECT_NAME}"/}"
+        return 1
+    fi
+    echo "  [criado] ${1#"${PROJECT_NAME}"/}"
+    return 0
+}
+
+# ------------------------------------------------------------------------------
+# O Git não versiona pastas vazias: coloca um marcador (.gitkeep) apenas nas
+# pastas que ficaram vazias.
+# ------------------------------------------------------------------------------
+for directory in "${DIRECTORIES[@]}"; do
+    target="${PROJECT_NAME}/${directory}"
+    if [[ -z "$(ls -A "${target}")" ]]; then
+        cat > "${target}/.gitkeep" <<EOF
+Pasta: ${directory}
+Arquivo marcador para manter esta pasta no Git.
+EOF
+    fi
+done
+
+echo
+echo "Estrutura criada com sucesso!"
