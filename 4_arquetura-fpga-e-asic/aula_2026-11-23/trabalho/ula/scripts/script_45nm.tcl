@@ -3,7 +3,8 @@ set PROJECT_DIR [file normalize ${LOCAL_DIR}/..]
 
 set TECH_NAME   "45nm"
 set LIB_NAME    "slow_vdd1v0_basicCells"
-# Seleciona o arquivo Library que descreve as células da condição rápida.
+
+# Seleciona a biblioteca de células padrão no corner slow (1.0 V).
 set LIB_FILE    ${LIB_NAME}.lib
 
 # Lê do ambiente (run.sh) se existir; caso contrário usa valor padrão (standalone)
@@ -11,8 +12,8 @@ set DESIGN_NAME [expr {[info exists ::env(DESIGN_NAME)] ? $::env(DESIGN_NAME) : 
 set FILE_LIST   [expr {[info exists ::env(FILE_LIST)]   ? $::env(FILE_LIST)   : "${DESIGN_NAME}.sv"}]
 set TOP_MODULE  $DESIGN_NAME
 
-set RTL_PATH    "${PROJECT_DIR}/src"
-set LIB_PATH    "${PROJECT_DIR}/library/${TECH_NAME}"
+set RTL_PATH    "${PROJECT_DIR}/sources"
+set LIB_PATH    "${PROJECT_DIR}/libraries/${TECH_NAME}"
 set OUT_DIR     "${PROJECT_DIR}/outputs/${TECH_NAME}"
 set RPT_DIR     "${PROJECT_DIR}/reports/${TECH_NAME}"
 
@@ -63,6 +64,7 @@ syn_opt
 report_area  > ${RPT_DIR}/report_area_${TECH_NAME}.rpt
 report_power > ${RPT_DIR}/report_power_${TECH_NAME}.rpt
 report_gates > ${RPT_DIR}/report_gates_${TECH_NAME}.rpt
+report_timing -unconstrained > ${RPT_DIR}/report_timing_${TECH_NAME}.rpt
 
 # 6. Exportação do Verilog Netlist para GLS
 write_hdl > ${OUT_DIR}/${TOP_MODULE}_netlist_${TECH_NAME}.v

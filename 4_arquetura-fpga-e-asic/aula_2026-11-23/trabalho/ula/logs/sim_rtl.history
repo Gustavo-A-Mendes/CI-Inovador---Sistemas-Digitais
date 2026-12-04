@@ -1,2 +1,0 @@
-#e1(30Nov2026:17:30:28): source ./xcelium.d/env.d/env.history.30Nov2026_17_30_28
-s1(30Nov2026:17:30:28):  xrun -clean -sv -timescale 1ns/1ps -top tb_ula /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/4_arquetura-fpga-e-asic/aula_2026-11-23/trabalho/ula/src/ula.sv /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/4_arquetura-fpga-e-asic/aula_2026-11-23/trabalho/ula/tb/tb_ula.sv -l /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/4_arquetura-fpga-e-asic/aula_2026-11-23/trabalho/ula/logs/sim_rtl.log 

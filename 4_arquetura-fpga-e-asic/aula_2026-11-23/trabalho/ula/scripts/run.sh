@@ -11,10 +11,12 @@ set -euo pipefail
 # Define caminhos para pastas de interesse:
 export LOCAL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PROJECT_DIR="$(cd "${LOCAL_DIR}/.." && pwd)"
-export RTL_DIR="${PROJECT_DIR}/src"
-export TB_DIR="${PROJECT_DIR}/tb"
-export LIB_DIR="${PROJECT_DIR}/library"
+export RTL_DIR="${PROJECT_DIR}/sources"
+export TB_DIR="${PROJECT_DIR}/tests"
+export SCRIPT_DIR="${PROJECT_DIR}/scripts"
+export LIB_DIR="${PROJECT_DIR}/libraries"
 export LOG_DIR="${PROJECT_DIR}/logs"
+export BUILD_DIR="${PROJECT_DIR}/build"
 
 # Define o nome do módulo de topo:
 export DESIGN_NAME="ula"
@@ -26,11 +28,6 @@ TB_FILE="${TB_DIR}/tb_${DESIGN_NAME}.sv"
 # Arquivos Verilog das células padrão para o GLS (AJUSTE o nome do 45nm se preciso)
 LIB_V_45NM="${LIB_DIR}/45nm/slow_vdd1v0_basicCells.v"
 LIB_V_180NM="${LIB_DIR}/180nm/osu018_stdcells.v"
-
-mkdir -p "${LOG_DIR}"
-
-# Ir para a pasta build, para executar os processos:
-cd ../build/
 
 # ===== 2. Funções do Pipeline =====
 run_rtl() {
@@ -105,6 +102,11 @@ Opcoes disponiveis:
 EOF
 }
 
+mkdir -p "${LOG_DIR}"
+mkdir -p "${BUILD_DIR}"
+
+# Ir para a pasta build, para executar os processos:
+cd "${BUILD_DIR}"
 
 MODO="${1:-}"
 # ===== 3. Seletor de Execução =====
@@ -136,7 +138,7 @@ case "${MODO}" in
 esac
 
 # retornar para a pasta scripts:
-cd ../scripts/
+cd "${PROJECT_DIR}"
 
 echo "=========================================="
 echo " FLUXO (${MODO}) CONCLUIDO COM SUCESSO!"

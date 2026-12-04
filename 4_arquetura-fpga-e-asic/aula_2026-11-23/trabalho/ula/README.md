@@ -13,7 +13,7 @@ Para evitar propagação de estados indefinidos (`X`) em simulação RTL e asseg
 * Quando `b_i == 8'd0`, a operação `A / B` retorna **`8'hFF` (255 decimal)**.
 * Quando `b_i != 8'd0`, a saída retorna o quociente inteiro de `a_i / b_i`.
 
-Essa regra está implementada no módulo `ula` (`src/ula.sv`) e espelhada no *Golden Reference Model* do testbench (`tb/tb_ula.sv`).
+Essa regra está implementada no módulo `ula` (`sources/ula.sv`) e espelhada no *Golden Reference Model* do testbench (`tests/tb_ula.sv`).
 
 ---
 
@@ -21,27 +21,28 @@ Essa regra está implementada no módulo `ula` (`src/ula.sv`) e espelhada no *Go
 
 ```text
 .
-├── src/
-│   └── ula.sv                              # Código-fonte RTL sintetizável da ULA de 8 bits
-├── tb/
-│   └── tb_ula.sv                           # Testbench auto-verificável (direcionado + aleatório)
-├── scripts/
-│   ├── run.sh                              # Script Bash orquestrador do fluxo completo
-│   ├── script_45nm.tcl                     # Script TCL de síntese no Genus (45 nm - Common UI)
-│   └── script_180nm.tcl                    # Script TCL de síntese no Genus (180 nm - Common UI)
-├── library/
+├── libraries/
 │   ├── 45nm/
 │   │   ├── slow_vdd1v0_basicCells.lib      # Biblioteca Liberty (timing/potência/área) 45 nm
 │   │   └── slow_vdd1v0_basicCells.v        # Modelos Verilog das células padrão 45 nm (GLS)
 │   └── 180nm/
 │       ├── osu018_stdcells.lib             # Biblioteca Liberty (timing/potência/área) 180 nm
 │       └── osu018_stdcells.v               # Modelos Verilog das células padrão 180 nm (GLS)
+├── scripts/
+│   ├── run.sh                              # Script Bash orquestrador do fluxo completo
+│   ├── script_45nm.tcl                     # Script TCL de síntese no Genus (45 nm - Common UI)
+│   └── script_180nm.tcl                    # Script TCL de síntese no Genus (180 nm - Common UI)
+├── sources/
+│   └── ula.sv                              # Código-fonte RTL sintetizável da ULA de 8 bits
+├── tests/
+│   └── tb_ula.sv                           # Testbench auto-verificável (direcionado + aleatório)
 └── README.md                               # Documentação e instruções de reprodução
 ```
 
 > **Diretórios gerados automaticamente durante a execução:**
+> * `build/`: diretório temporário onde o `run.sh` executa o Xcelium e o Genus (evita poluir a raiz).
 > * `outputs/45nm/` e `outputs/180nm/`: netlists Verilog sintetizados (`ula_netlist_<tech>.v`) e arquivos SDF (`ula_atraso_<tech>.sdf`).
-> * `reports/45nm/` e `reports/180nm/`: relatórios de área, potência e portas gerados pelo Genus.
+> * `reports/45nm/` e `reports/180nm/`: relatórios de área, potência, portas e timing gerados pelo Genus.
 > * `logs/`: logs completos das simulações RTL, sínteses e simulações GLS.
 
 ---
@@ -51,7 +52,7 @@ Essa regra está implementada no módulo `ula` (`src/ula.sv`) e espelhada no *Go
 * **Ambiente:** Linux com ferramentas Cadence configuradas no `PATH`.
 * **Simulador:** Cadence Xcelium (`xrun`) com suporte a SystemVerilog (IEEE 1800).
 * **Sintetizador:** Cadence Genus (`genus`) em modo **Common UI** (padrão).
-* **Bibliotecas Tecnológicas (incluídas em `library/`):**
+* **Bibliotecas Tecnológicas (incluídas em `libraries/`):**
   * **45 nm:** Cadence `gsclib045` — corner `slow` (`1.0 V`), arquivos `slow_vdd1v0_basicCells.lib` e `slow_vdd1v0_basicCells.v`.
   * **180 nm:** OSU Standard Cells (`osu018`) — nominal `1.8 V`, arquivos `osu018_stdcells.lib` e `osu018_stdcells.v`.
 
@@ -92,7 +93,7 @@ Todos os comandos abaixo devem ser executados a partir da **raiz do projeto**.
 Compila e executa o testbench contra o código RTL em SystemVerilog:
 ```bash
 mkdir -p logs
-xrun -clean -sv -timescale 1ns/1ps -top tb_ula src/ula.sv tb/tb_ula.sv -l logs/sim_rtl.log
+xrun -clean -sv -timescale 1ns/1ps -top tb_ula sources/ula.sv tests/tb_ula.sv -l logs/sim_rtl.log
 ```
 
 ### 5.2 Síntese Lógica com Cadence Genus (TCL)
@@ -109,7 +110,7 @@ genus -f scripts/script_180nm.tcl -log logs/genus_180nm.log
 #### Fluxo Interno dos Scripts TCL
 Ambos os scripts (`script_45nm.tcl` e `script_180nm.tcl`) operam em modo **Common UI** e executam automaticamente as seguintes etapas:
 1. **Validação e carregamento da biblioteca:** verifica a existência do arquivo `.lib` e o carrega via `set_db init_lib_search_path` e `set_db library`.
-2. **Leitura e elaboração do RTL:** lê `src/ula.sv` em modo SystemVerilog (`read_hdl -sv`), elabora o módulo de topo `ula` (`elaborate`) e valida referências pendentes (`check_design -unresolved`).
+2. **Leitura e elaboração do RTL:** lê `sources/ula.sv` em modo SystemVerilog (`read_hdl -sv`), elabora o módulo de topo `ula` (`elaborate`) e valida referências pendentes (`check_design -unresolved`).
 3. **Síntese em três estágios:** executa `syn_generic`, `syn_map` e `syn_opt` com esforço configurado em `high`.
 4. **Geração de relatórios e artefatos:** emite relatórios de área (`report_area`), potência (`report_power`) e portas (`report_gates`), além de exportar o netlist Verilog (`write_hdl`) e o arquivo SDF (`write_sdf`).
 
@@ -121,11 +122,11 @@ Caso deseje reproduzir a síntese diretamente no prompt interativo do `genus`, o
 file mkdir outputs/45nm reports/45nm
 
 # 1. Carregamento da biblioteca
-set_db init_lib_search_path library/45nm
+set_db init_lib_search_path libraries/45nm
 set_db library slow_vdd1v0_basicCells.lib
 
 # 2. Leitura e elaboração do RTL
-read_hdl -sv src/ula.sv
+read_hdl -sv sources/ula.sv
 elaborate ula
 check_design -unresolved
 
@@ -137,10 +138,11 @@ syn_map
 set_db syn_opt_effort high
 syn_opt
 
-# 4. Relatórios de área, potência e portas
-report_area  > reports/45nm/report_area_45nm.rpt
-report_power > reports/45nm/report_power_45nm.rpt
-report_gates > reports/45nm/report_gates_45nm.rpt
+# 4. Relatórios de área, potência, portas e timing
+report_area   > reports/45nm/report_area_45nm.rpt
+report_power  > reports/45nm/report_power_45nm.rpt
+report_gates  > reports/45nm/report_gates_45nm.rpt
+report_timing > reports/45nm/report_timing_45nm.rpt
 
 # 5. Exportação do Verilog Netlist e SDF
 write_hdl > outputs/45nm/ula_netlist_45nm.v
@@ -155,11 +157,11 @@ exit
 file mkdir outputs/180nm reports/180nm
 
 # 1. Carregamento da biblioteca
-set_db init_lib_search_path library/180nm
+set_db init_lib_search_path libraries/180nm
 set_db library osu018_stdcells.lib
 
 # 2. Leitura e elaboração do RTL
-read_hdl -sv src/ula.sv
+read_hdl -sv sources/ula.sv
 elaborate ula
 check_design -unresolved
 
@@ -171,10 +173,11 @@ syn_map
 set_db syn_opt_effort high
 syn_opt
 
-# 4. Relatórios de área, potência e portas
-report_area  > reports/180nm/report_area_180nm.rpt
-report_power > reports/180nm/report_power_180nm.rpt
-report_gates > reports/180nm/report_gates_180nm.rpt
+# 4. Relatórios de área, potência, portas e timing
+report_area   > reports/45nm/report_area_45nm.rpt
+report_power  > reports/45nm/report_power_45nm.rpt
+report_gates  > reports/45nm/report_gates_45nm.rpt
+report_timing > reports/45nm/report_timing_45nm.rpt
 
 # 5. Exportação do Verilog Netlist e SDF
 write_hdl > outputs/180nm/ula_netlist_180nm.v
@@ -206,16 +209,16 @@ cat reports/180nm/report_area_180nm.rpt reports/180nm/report_power_180nm.rpt
 **GLS — Tecnologia 45 nm:**
 ```bash
 xrun -clean -sv -timescale 1ns/1ps -nospecify \
-     -top tb_ula tb/tb_ula.sv outputs/45nm/ula_netlist_45nm.v \
-     -v library/45nm/slow_vdd1v0_basicCells.v \
+     -top tb_ula tests/tb_ula.sv outputs/45nm/ula_netlist_45nm.v \
+     -v libraries/45nm/slow_vdd1v0_basicCells.v \
      -l logs/sim_gls_45nm.log
 ```
 
 **GLS — Tecnologia 180 nm:**
 ```bash
 xrun -clean -sv -timescale 1ns/1ps -nospecify \
-     -top tb_ula tb/tb_ula.sv outputs/180nm/ula_netlist_180nm.v \
-     -v library/180nm/osu018_stdcells.v \
+     -top tb_ula tests/tb_ula.sv outputs/180nm/ula_netlist_180nm.v \
+     -v libraries/180nm/osu018_stdcells.v \
      -l logs/sim_gls_180nm.log
 ```
 
@@ -228,7 +231,7 @@ xrun -clean -sv -timescale 1ns/1ps -nospecify \
 
 ## 6. Como Identificar Testes Aprovados, Erros e Resultados Gerados
 
-O testbench (`tb/tb_ula.sv`) executa **1621 casos de teste** (21 testes direcionados cobrindo as 16 operações, overflow, underflow e divisão por zero + 16000 vetores aleatórios distribuídos igualmente entre todas as 16 operações).
+O testbench (`tests/tb_ula.sv`) executa **1621 casos de teste** (21 testes direcionados cobrindo as 16 operações, overflow, underflow e divisão por zero + 1600 vetores aleatórios distribuídos igualmente entre todas as 16 operações).
 
 * **Testes aprovados e resumo final:** Ao fim de cada simulação (RTL ou GLS), é exibido o bloco de consolidação no terminal e salvo em `logs/sim_*.log`:
   ```text

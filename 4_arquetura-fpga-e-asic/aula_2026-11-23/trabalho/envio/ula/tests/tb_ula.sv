@@ -11,11 +11,11 @@ module tb_ula;
 
     // Instânciando módulo DUT:
     ula dut(
-        .a_i(a_tb),
-        .b_i(b_tb),
-        .m_i(m_tb),
-        .s_i(s_tb),
-        .f_o(f_tb)
+        .A(a_tb),
+        .B(b_tb),
+        .M(m_tb),
+        .S(s_tb),
+        .F(f_tb)
     );
 
     // Automação dos textos de teste:
