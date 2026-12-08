@@ -8,6 +8,8 @@ module write_pointer #(
     output  logic   [N-1:0]     wbin_o,
     output  logic   [N-1:0]     wgray
 );
+
+    logic [7:0] wbin_next, wgray_next;
     initial begin
         wbin = 0;
     end
@@ -17,10 +19,21 @@ module write_pointer #(
             wbin_o  <=  'd0;
             wgray   <=  'd0;
         end
-        else ((wr_i) && (!wfull_i)) begin
-            wbin_o  <=  wbin_o + 'd1;
-            wgray   <=  (wbin_o>>1)^wbin_o;
+        else begin
+            wbin_o  <=  wbin_next;
+            wgray   <=  wgray_next;
         end
+    end
+
+    always_comb begin
+        if ((wr_i) && (!wfull_i)) begin
+            wbin_next = wbin_o + 8'd1;
+        end
+        else begin
+            wbin_next = wbin_o;
+        end
+
+        wgray_next = (wbin_next>>1)^wbin_next; 
     end
 
     // Verify that it has no more than one bit difference

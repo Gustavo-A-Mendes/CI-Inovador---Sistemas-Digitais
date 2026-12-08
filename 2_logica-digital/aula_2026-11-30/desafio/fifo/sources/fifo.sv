@@ -66,7 +66,7 @@ module fifo #(
     assign is_empty = (sync_wgray == rgray);
     // Com o conceito do bit extra, a FIFO estará cheia quando (win - rbin = 2^N).
     // Dessa forma a parte "[AW-1:0]" de ambos é igual, porém o bit extra é diferente.
-    assign is_full = (wgray[AW:AW-1] != ~sync_rgray[AW:AW-1])
+    assign is_full = (wgray[AW:AW-1] == ~sync_rgray[AW:AW-1])
                         &&( wgray[AW-2:0] == sync_rgray[AW-2:0] );
 
     assign empty_flag = is_empty;

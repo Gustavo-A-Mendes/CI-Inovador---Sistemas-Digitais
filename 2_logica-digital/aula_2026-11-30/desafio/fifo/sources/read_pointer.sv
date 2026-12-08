@@ -8,6 +8,8 @@ module read_pointer #(
     output  logic   [7:0]   rbin_o,
     output  logic   [7:0]   rgray
 );
+    logic [7:0] rbin_next, rgray_next;
+    
     initial begin
         rbin = 0;
     end
@@ -21,6 +23,17 @@ module read_pointer #(
             rbin_o  <=  rbin_o + 'd1;
             rgray   <=  (rbin_o>>1)^rbin_o;
         end
+    end
+
+    always_comb begin
+        if ((rd_i) && (!rempty_i)) begin
+            rbin_next  =  rbin_o + 'd1;
+        end
+        else begin
+            rbin_next = rbin_o;
+        end
+        
+        rgray_next  =  (rbin_next>>1)^rbin_next;
     end
 
     // Verify that it has no more than one bit difference
