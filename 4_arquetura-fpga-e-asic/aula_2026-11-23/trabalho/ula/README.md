@@ -6,12 +6,12 @@ Projeto final da disciplina **Arquitetura ASIC e FPGA** (CI Inovador 2). Impleme
 
 ## 1. Especificação Funcional e Regra de Divisão por Zero
 
-A ULA opera com operandos `a_i` e `b_i` de 8 bits sem sinal (*unsigned*), controle de modo `m_i` (`1` = lógico; `0` = aritmético), seleção `s_i[2:0]` e saída `f_o` de 8 bits, cobrindo todas as 16 operações especificadas. Em operações cujo resultado excede 8 bits (overflow ou underflow), são mantidos exclusivamente os 8 bits menos significativos.
+A ULA opera com operandos `A` e `B` de 8 bits sem sinal (*unsigned*), controle de modo `M` (`1` = lógico; `0` = aritmético), seleção `S[2:0]` e saída `F` de 8 bits, cobrindo todas as 16 operações especificadas. Em operações cujo resultado excede 8 bits (overflow ou underflow), são mantidos exclusivamente os 8 bits menos significativos.
 
 ### Tratamento da Divisão por Zero (`M = 0`, `S = 3'b011`)
 Para evitar propagação de estados indefinidos (`X`) em simulação RTL e assegurar equivalência determinística entre o modelo RTL e os netlists sintetizados em nível de portas (GLS), adotou-se a política de **saturação em valor máximo**:
-* Quando `b_i == 8'd0`, a operação `A / B` retorna **`8'hFF` (255 decimal)**.
-* Quando `b_i != 8'd0`, a saída retorna o quociente inteiro de `a_i / b_i`.
+* Quando `B == 8'd0`, a operação `A / B` retorna **`8'hFF` (255 decimal)**.
+* Quando `B != 8'd0`, a saída retorna o quociente inteiro de `A / B`.
 
 Essa regra está implementada no módulo `ula` (`sources/ula.sv`) e espelhada no *Golden Reference Model* do testbench (`tests/tb_ula.sv`).
 
@@ -49,9 +49,15 @@ Essa regra está implementada no módulo `ula` (`sources/ula.sv`) e espelhada no
 
 ## 3. Pré-requisitos e Configuração
 
-* **Ambiente:** Linux com ferramentas Cadence configuradas no `PATH`.
-* **Simulador:** Cadence Xcelium (`xrun`) com suporte a SystemVerilog (IEEE 1800).
-* **Sintetizador:** Cadence Genus (`genus`) em modo **Common UI** (padrão).
+* **Sistema Operacional:** `Rocky Linux 9.9 (Blue Onyx)` (com ferramentas Cadence no `PATH`).
+* **Shell:** GNU Bash `5.1.8(1)-release (x86_64-redhat-linux-gnu)` (para execução do script auxiliar `scripts/run.sh`).
+* **Ferramentas EDA Utilizadas:**
+
+| Ferramenta | Função no Fluxo | Versão Utilizada |
+| :--- | :--- | :--- |
+| **Cadence Xcelium (`xrun`)** | Simulação RTL (SystemVerilog IEEE 1800) e GLS | `24.09-s001` |
+| **Cadence Genus (`genus`)** | Síntese lógica ASIC (modo **Common UI**) | `23.18-s043_1` |
+
 * **Bibliotecas Tecnológicas (incluídas em `libraries/`):**
   * **45 nm:** Cadence `gsclib045` — corner `slow` (`1.0 V`), arquivos `slow_vdd1v0_basicCells.lib` e `slow_vdd1v0_basicCells.v`.
   * **180 nm:** OSU Standard Cells (`osu018`) — nominal `1.8 V`, arquivos `osu018_stdcells.lib` e `osu018_stdcells.v`.
@@ -225,7 +231,7 @@ xrun -clean -sv -timescale 1ns/1ps -nospecify \
 #### Particularidades do Fluxo GLS
 * Utiliza-se a flag `-nospecify` no `xrun` para realizar verificação funcional pura em nível de portas, ignorando blocos de *timing* internos das células padrão (dispensando anotação SDF para o circuito puramente combinacional).
 * Utiliza-se `-v <biblioteca.v>` para que o simulador carregue exclusivamente as células padrão instanciadas no netlist.
-* O testbench aguarda um intervalo de estabilização de `#50 ns` antes de amostrar `f_o` e utiliza comparação estrita (`!==`) para detectar tanto divergências lógicas quanto estados indefinidos (`X`/`Z`).
+* O testbench aguarda um intervalo de estabilização de `#50 ns` antes de amostrar `F` e utiliza comparação estrita (`!==`) para detectar tanto divergências lógicas quanto estados indefinidos (`X`/`Z`).
 
 ---
 
@@ -247,6 +253,6 @@ O testbench (`tests/tb_ula.sv`) executa **1621 casos de teste** (21 testes direc
   ```bash
   grep -E "Total de|STATUS FINAL" logs/sim_rtl.log logs/sim_gls_45nm.log logs/sim_gls_180nm.log
   ```
-* **Erros de simulação:** Qualquer divergência entre o valor obtido (`f_o`) e o esperado dispara imediatamente uma mensagem `$error` com o prefixo `[FAIL]`, informando operação, modo, operandos `A` e `B`, valor obtido e valor esperado, incrementando `error_count` e alterando o status final para `FAIL`.
+* **Erros de simulação:** Qualquer divergência entre o valor obtido (`F`) e o esperado dispara imediatamente uma mensagem `$error` com o prefixo `[FAIL]`, informando operação, modo, operandos `A` e `B`, valor obtido e valor esperado, incrementando `error_count` e alterando o status final para `FAIL`.
 
 * **Erros de síntese ou geração de netlist:** O script `run.sh` opera com `set -euo pipefail` e valida se o netlist existe e possui tamanho maior que zero antes de iniciar o GLS; em caso de falha, o processo é interrompido indicando o arquivo de log correspondente em `logs/`.

@@ -49,9 +49,15 @@ Essa regra está implementada no módulo `ula` (`sources/ula.sv`) e espelhada no
 
 ## 3. Pré-requisitos e Configuração
 
-* **Ambiente:** Linux com ferramentas Cadence configuradas no `PATH`.
-* **Simulador:** Cadence Xcelium (`xrun`) com suporte a SystemVerilog (IEEE 1800).
-* **Sintetizador:** Cadence Genus (`genus`) em modo **Common UI** (padrão).
+* **Sistema Operacional:** `Rocky Linux 9.9 (Blue Onyx)` (com ferramentas Cadence no `PATH`).
+* **Shell:** GNU Bash `5.1.8(1)-release (x86_64-redhat-linux-gnu)` (para execução do script auxiliar `scripts/run.sh`).
+* **Ferramentas EDA Utilizadas:**
+
+| Ferramenta | Função no Fluxo | Versão Utilizada |
+| :--- | :--- | :--- |
+| **Cadence Xcelium (`xrun`)** | Simulação RTL (SystemVerilog IEEE 1800) e GLS | `24.09-s001` |
+| **Cadence Genus (`genus`)** | Síntese lógica ASIC (modo **Common UI**) | `23.18-s043_1` |
+
 * **Bibliotecas Tecnológicas (incluídas em `libraries/`):**
   * **45 nm:** Cadence `gsclib045` — corner `slow` (`1.0 V`), arquivos `slow_vdd1v0_basicCells.lib` e `slow_vdd1v0_basicCells.v`.
   * **180 nm:** OSU Standard Cells (`osu018`) — nominal `1.8 V`, arquivos `osu018_stdcells.lib` e `osu018_stdcells.v`.
