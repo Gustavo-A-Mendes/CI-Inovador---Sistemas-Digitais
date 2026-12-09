@@ -2,7 +2,7 @@ module fsm_SPRAM256X8 #(
     parameter logic [7:0] START_ADDR = 8'h00, // Hipótese B: alterar para 8'hE0
     parameter logic [7:0] READ_ADDR  = 8'h0A, // Hipótese B: alterar para 8'hEA
     parameter logic [7:0] START_DATA = 8'hE0,
-    parameter int         NUM_WRITES = 20
+    parameter logic [4:0] NUM_WRITES = 5'd20
 )(
     input  logic       clk,    // 100 MHz
     input  logic       reset,  // Ativo em nível alto -> retorna a S_INICIO
@@ -21,7 +21,7 @@ module fsm_SPRAM256X8 #(
 
     state_t state_q, state_d;
 
-    // Contador de escritas (0 a 19 -> 5 bits bastam)
+    // Contador de escritas (0 a 19)
     logic [4:0] cnt_q;
 
     // Sinais internos de interface com a SPRAM256X8
@@ -32,18 +32,42 @@ module fsm_SPRAM256X8 #(
     logic       sram_wr_req;
 
     // Instância da memória SRAM 256x8
-    SPRAM256X8 #(
-        .DW(8),
-        .AW(8)
-    ) u_sram (
-        .QI            (sram_qi),
-        .D             (sram_d),
-        .ADR           (sram_adr),
-        .CLK           (clk),
-        .read_request  (sram_rd_req),
-        .write_request (sram_wr_req)
+    SPRAM256X8 u_sram (
+        .Q      (sram_qi),
+        .D      (sram_d),
+        .ADR    (sram_adr),
+        .CLK    (clk),
+        .ENB    (~(sram_wr_req | sram_rd_req)), // 0 = ativo (em reset/S_INICIO fica em 1!)
+        .WEB    (~sram_wr_req),                 // 0 = escrita, 1 = leitura
+        .OEB    (1'b0),                         // 0 = saída Q sempre habilitada
+        .RTEST  (),                             // Não utilizado
+        .ramvdd (1'b1),
+        .ramgnd (1'b0)
     );
 
+    // Lógica sequencial: estado, contador e registradores de saída
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            state_q <= S_INICIO;
+            cnt_q   <= 5'd0;
+            dado    <= 8'h00;
+            fim     <= 1'b0;
+        end else begin
+            state_q <= state_d;
+
+            if (state_q == S_INICIO) begin
+                cnt_q <= 5'd0;
+            end else if (state_q == S_ESCREVE && cnt_q < 5'(NUM_WRITES - 1)) begin
+                cnt_q <= cnt_q + 5'd1;
+            end
+
+            if (state_q == S_CAPTURA) begin
+                dado <= sram_qi;
+                fim  <= 1'b1;
+            end
+        end
+    end
+    
     // Lógica combinacional: próximo estado e sinais de controle da SRAM (sem latches)
     always_comb begin
         state_d     = state_q;
@@ -64,7 +88,7 @@ module fsm_SPRAM256X8 #(
                 sram_adr    = START_ADDR + {3'b000, cnt_q};
                 sram_d      = START_DATA + {3'b000, cnt_q};
 
-                if (cnt_q == 5'(NUM_WRITES - 1)) begin
+                if (cnt_q == (NUM_WRITES - 5'd1)) begin
                     state_d = S_LEITURA;
                 end
             end
@@ -90,29 +114,6 @@ module fsm_SPRAM256X8 #(
                 state_d = S_INICIO;
             end
         endcase
-    end
-
-    // Lógica sequencial: estado, contador e registradores de saída
-    always_ff @(posedge clk) begin
-        if (reset) begin
-            state_q <= S_INICIO;
-            cnt_q   <= 5'd0;
-            dado    <= 8'h00;
-            fim     <= 1'b0;
-        end else begin
-            state_q <= state_d;
-
-            if (state_q == S_INICIO) begin
-                cnt_q <= 5'd0;
-            end else if (state_q == S_ESCREVE && cnt_q < 5'(NUM_WRITES - 1)) begin
-                cnt_q <= cnt_q + 5'd1;
-            end
-
-            if (state_q == S_CAPTURA) begin
-                dado <= sram_qi;
-                fim  <= 1'b1;
-            end
-        end
     end
 
 endmodule
