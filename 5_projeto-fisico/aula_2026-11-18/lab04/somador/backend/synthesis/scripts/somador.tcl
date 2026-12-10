@@ -24,7 +24,7 @@ source ${PROJECT_DIR}/backend/synthesis/scripts/common/path.tcl
 # Load Tech File
 #-----------------------------------------------------------------------------
 source ${SCRIPT_DIR}/common/tech.tcl
-#set_db [get_db library_domain *best] .default true
+set_db [get_db library_domain *best] .default true
 
 #-----------------------------------------------------------------------------
 # Analyze RTL source (manually set; file_list.tcl is not covered in ELC1054)
@@ -65,21 +65,28 @@ syn_map ${HDL_NAME}
 get_db insts .base_cell.name -u ;# List all cell names used in the current design.
 
 #-----------------------------------------------------------------------------
-# Preparing and generating output data (reports, verilog netlist)
+# Preparing and generating output data (reports, verilog netlist, SDF)
 #-----------------------------------------------------------------------------
-report_design_rules > ${RPT_DIR}/${HDL_NAME}_drc.rpt
-report_area > ${RPT_DIR}/${HDL_NAME}_area.rpt ;# report_area -detail 
-report_timing > ${RPT_DIR}/${HDL_NAME}_timing.rpt
-report_gates > ${RPT_DIR}/${HDL_NAME}_gates.rpt
-report_qor > ${RPT_DIR}/${HDL_NAME}_qor.rpt
+report_design_rules > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_drc.rpt
+
+# Relatórios exigidos para a tabela do Lab 04 (Parte 1)
+report_area > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_area.rpt
+report_area -normalize_with_gate NAND2X1 > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_area_norm.rpt
+report_timing -from a_i[0] -to sum_temp_reg[7]/D > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_timing_path.rpt
+
+# Relatórios gerais
+report_timing > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_timing.rpt
+report_gates > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_gates.rpt
+report_qor > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_qor.rpt
+
+# Gera o SDF compatível com o GPDK045 (merge_always + versão 2.1, conforme Slide 141)
 source ../scripts/common/sdf_width_wa.etf
-write_sdf -edge check_edge -nonegchecks -setuphold split -recrem split -version 3.0 -design ${HDL_NAME}  > ${DEV_DIR}/${HDL_NAME}_worst_SPLIT.sdf
-write_hdl ${HDL_NAME} > ${DEV_DIR}/${HDL_NAME}.v
+write_sdf -setuphold merge_always -recrem split -version 2.1 -design ${HDL_NAME} > ${DEV_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${CORNER}.sdf
 
-# Sair do GENUS
+# Gera o netlist gate-level em Verilog
+write_hdl ${HDL_NAME} > ${DEV_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${CORNER}.v
+
+puts "corner: ${CORNER}"
+puts "frequency: ${FREQ_MODE}"
+# Sair do GENUS (comente com '#' se quiser manter a GUI/console abertos após a síntese)
 exit
-
-
-
-
-

@@ -2,10 +2,12 @@
 # General design dependent variables
 #-----------------------------------------------------------------------------
 export PROJECT_DIR=$(pwd)
+echo ${PROJECT_DIR}
 # export DESIGNS="somador" ;# put here the name of current design
 export DESIGNS=$(basename "$PROJECT_DIR")
+echo ${DESIGNS}
 export BACKEND_DIR="${PROJECT_DIR}/backend"
-export FRONTEND_DIR=${PROJECT_DIR}/frontend
+export FRONTEND_DIR="${PROJECT_DIR}/frontend"
 
 export TECH_DIR=/tools/gpdk/gsclib045_all_v4.4/lan/flow/t1u1/reference_libs/GPDK045/gsclib045_all_v4.4 ;# technology dependent
 export TECH_DIR_GPDK=/tools/gpdk/gpdk045_v_6_0
@@ -21,7 +23,7 @@ export MAIN_CLOCK_NAME=clk
 export MAIN_RST_NAME=rst_n
 export BEST_LIB_OPERATING_CONDITION=PVT_1P32V_0C ;# see LEF files
 export WORST_LIB_OPERATING_CONDITION=PVT_0P9V_125C ;# see LEF files
-export period_clk=100.0  ;# (100 ns = 10 MHz) (10 ns = 100 MHz) (2 ns = 500 MHz) (1 ns = 1 GHz)
+# export period_clk=100.0  ;# (100 ns = 10 MHz) (10 ns = 100 MHz) (2 ns = 500 MHz) (1 ns = 1 GHz)
 export clk_uncertainty=0.05 ;# ns (“a guess”)
 export clk_latency=0.10 ;# ns (“a guess”)
 export in_delay=0.30 ;# ns
@@ -32,6 +34,31 @@ export slew_min_rise=0.146 ;# ns
 export slew_min_fall=0.164 ;# ns
 export slew_max_rise=0.264 ;# ns
 export slew_max_fall=0.252 ;# ns
+
+# export CORNER="worst" ;# worst, best
+export CORNER="${CORNER:-worst}" ;# worst, best
+
+FREQ_MODE="${FREQ_MODE:-10MHz}"
+
+case $FREQ_MODE in
+  "10MHz")
+    export period_clk=100.0
+    ;;
+  "100MHz")
+    export period_clk=10.0
+    ;;
+  "500MHz")
+    export period_clk=2.0
+    ;;
+  "1000MHz")
+    export period_clk=1.0
+    ;;
+  *)
+    echo "Frequência inválida: $FREQ_MODE"
+    exit 1
+    ;;
+esac
+export FREQ_MODE
 #-----------------------------------------------------------------------------
 # TECH Custom Variables to be used in technology loading (tech file)
 #-----------------------------------------------------------------------------
@@ -69,20 +96,37 @@ module add cdn/xcelium/xcelium2509
 
 
 # Para executar o XCELIUM
-cd ${FRONTEND_DIR}/work
+cd "${FRONTEND_DIR}"
 ### run HDL
 #xrun -clean -64bit -v200x -timescale 1ns/10ps -v93 ${DESIGNS}.vhd Util_package.vhd ${DESIGNS}_tb.vhd -top ${DESIGNS}_tb -access +rwc -gui
-xrun -clean -64bit -v200x -timescale 1ns/10ps -v93 \
-                                    "${DESIGNS}.vhd" "Util_package.vhd" \
-                                    "${DESIGNS}_tb.vhd" \ 
-                                    -top ${DESIGNS}_tb \
-                                    -access +rwc \
-                                    # -gui
+# xrun -clean -64bit -v200x -timescale 1ns/10ps -v93 \
+#                                     "${DESIGNS}.vhd" "Util_package.vhd" \
+#                                     "${DESIGNS}_tb.vhd" \
+#                                     -top "${DESIGNS}_tb" \
+#                                     -access +rwc \
+#                                     -gui
 
 # Para executar o GENUS
-cd ${BACKEND_DIR}/synthesis/work
+cd "${BACKEND_DIR}/synthesis/work"
 ## apenas o programa
 #genus -abort_on_error -lic_startup Genus_Synthesis -lic_startup_options Genus_Physical_Opt -log genus -overwrite
 # programa e carrega script para síntese automatizada
-genus -abort_on_error -lic_startup Genus_Synthesis -lic_startup_options Genus_Physical_Opt -log genus -overwrite -files ${BACKEND_DIR}/synthesis/scripts/${DESIGNS}.tcl
+# genus -abort_on_error \
+#       -lic_startup Genus_Synthesis \
+#       -lic_startup_options Genus_Physical_Opt \
+#       -log genus -overwrite \
+#       -files ${BACKEND_DIR}/synthesis/scripts/${DESIGNS}.tcl
 
+cd "${FRONTEND_DIR}"
+
+### run netlist (logic synthesis) with compiled SDF
+xrun -clean -timescale 1ns/10ps -mess -64bit -v200x -v93 -iocondsort \
+                                    ${TECH_DIR}/gsclib045/verilog/slow_vdd1v0_basicCells.v \
+                                    ${PROJECT_DIR}/backend/synthesis/deliverables/${DESIGNS}_${CORNER}.v \
+                                    Util_package.vhd \
+                                    ${DESIGNS}_tb.vhd \
+                                    -top ${DESIGNS}_tb \
+                                    -access +rwc -sdf_cmd_file ${PROJECT_DIR}/frontend/sdf_cmd_file.cmd \
+                                    -gui \
+
+cd "${PROJECT_DIR}"

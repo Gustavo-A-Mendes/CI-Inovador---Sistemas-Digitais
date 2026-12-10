@@ -75,7 +75,10 @@ begin
 	-- Generates the stimuli
 	rst_n <= '0', '0' after 10 ns, '1' after 15 ns;
 	--clk <= not clk after 20 ns;	-- 25 MHz
-	clk <= not clk after 50 ns;	-- 10 MHz: 100 ns;  500 MHz: 2 ns
+	clk <= not clk after 50 ns;	-- 10   MHz: 100 ns;
+	-- clk <= not clk after 5 ns;	-- 100  MHz: 10 ns;
+	-- clk <= not clk after 1 ns;	-- 500  MHz: 2 ns;
+	-- clk <= not clk after 0.5 ns;	-- 1000 MHz: 1 ns;
 
 	--carry_i <= '0','1' after 49.5 ns; 
 	   		
