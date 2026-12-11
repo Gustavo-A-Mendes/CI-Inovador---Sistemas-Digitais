@@ -1,27 +1,22 @@
-# Aqui, exploraremos dados de temporização para diferentes bibliotecas, síntese com constraints,
-# geração de relatórios de desempenho e simulação netlist
+# Aqui, demos continuidade às análises de relatórios de desempenho, iniciadas no Lab4.
+# Geramos o relatório de potências (report_power) e analisamos os resultados obtidos
+# para as potências estáticas e dinâmicas.
 
-# O mesmo fluxo foi realizado duas vezes, uma para cada biblioteca.
+# Para a análise do relatório de potências, os comandos adicionados/modificados foram o seguinte:
 
-# Para a análise dos relatórios de desempenho, os comandos adicionados foram o seguinte:
+## SH
+export LIB_HVT_DIR=${TECH_DIR}/gsclib045_hvt/timing
+export LEF_HVT_DIR=${TECH_DIR}/gsclib045_hvt/lef
 
-report_area > ${RPT_DIR}/${HDL_NAME}_area.rpt
-report_area -normalize_with_gate NAND2X1 > ${RPT_DIR}/${HDL_NAME}_area_norm.rpt
-report_timing -from a_i[0] -to sum_temp_reg[7]/D > ${RPT_DIR}/${HDL_NAME}_timing_path.rpt
+# export WORST_LIST="${LIB_DIR}/slow_vdd1v0_basicCells.lib"
+export WORST_LIST="${LIB_HVT_DIR}/slow_vdd1v0_basicCells_hvt.lib"
+# export LEF_LIST="${LEF_DIR}/gsclib045_tech.lef ${LEF_DIR}/gsclib045_macro.lef"
+export LEF_LIST="${LEF_DIR}/gsclib045_tech.lef ${LEF_DIR}/gsclib045_macro.lef ${LEF_HVT_DIR}/gsclib045_hvt_macro.lef"
 
-# Para a simulação de netlist com os atrasos gerados pelo arquivo SDF, foram feito os seguintes experimentos:
-#   1. Sintetizar o HDL com 10MHz e biblioteca "worst"
-#       a. Simulação GLS em 10MHz
-#       b. Simulação GLS em 500MHz
-#      Observar a ocorrência ou não de "Timing Violation" causados no teste 1b
-#
-#   2. Sintetizar o HDL com 10MHz e biblioteca "best"
-#       a. Simulação GLS em 10MHz
-#       b. Simulação GLS em 500MHz
-#      Observar a ocorrência ou não de "Timing Violation" causados no teste 2b
-#
-#   3. Sintetizar e simular o HDL com 500MHz e biblioteca "worst"
-#
-# A ideia é mostrar como ao diminuir as restrições de tempo para netlist sintetizado, se elas ficarem abaixo do
-# atraso mínimo do circuito base, ocorre violações de temporização
+## TCL
+# Relatório de potência em microwatts (Lab 05)
+report_power -unit uW > ${RPT_DIR}/${HDL_NAME}_power_hvt.rpt
 
+# O objetivo estabelecido para a prática era obter os mesmos resultados para a
+# potência total de "leakage" obtida no exemplo de sala. Para isso, sintetizamos
+# o RTL para 10MHz, usando as bibliotecas e macro HVT para o worst-case (slow lib).

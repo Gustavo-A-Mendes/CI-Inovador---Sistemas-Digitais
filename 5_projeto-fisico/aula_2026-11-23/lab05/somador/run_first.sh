@@ -12,7 +12,10 @@ export FRONTEND_DIR="${PROJECT_DIR}/frontend"
 export TECH_DIR=/tools/gpdk/gsclib045_all_v4.4/lan/flow/t1u1/reference_libs/GPDK045/gsclib045_all_v4.4 ;# technology dependent
 export TECH_DIR_GPDK=/tools/gpdk/gpdk045_v_6_0
 export LIB_DIR=${TECH_DIR}/gsclib045/timing
+export LIB_HVT_DIR=${TECH_DIR}/gsclib045_hvt/timing
+export LIB_LVT_DIR=${TECH_DIR}/gsclib045_lvt/timing
 export LEF_DIR=${TECH_DIR}/gsclib045/lef
+export LEF_HVT_DIR=${TECH_DIR}/gsclib045_hvt/lef
 export HDL_NAME=${DESIGNS}
 export RTL_FILES="${DESIGNS}.vhd" ;# put here all project rtl files 
 export VLOG_LIST="$BACKEND_DIR/synthesis/deliverables/${DESIGNS}.v  $BACKEND_DIR/synthesis/deliverables/${DESIGNS}_io.v  $BACKEND_DIR/synthesis/deliverables/${DESIGNS}_chip.v"
@@ -62,9 +65,12 @@ export FREQ_MODE
 #-----------------------------------------------------------------------------
 # TECH Custom Variables to be used in technology loading (tech file)
 #-----------------------------------------------------------------------------
-export WORST_LIST="${LIB_DIR}/slow_vdd1v0_basicCells.lib"
-export BEST_LIST="${LIB_DIR}/fast_vdd1v2_basicCells.lib"
-export LEF_LIST="${LEF_DIR}/gsclib045_tech.lef ${LEF_DIR}/gsclib045_macro.lef"
+# export WORST_LIST="${LIB_DIR}/slow_vdd1v0_basicCells.lib"
+export WORST_LIST="${LIB_HVT_DIR}/slow_vdd1v0_basicCells_hvt.lib"
+# export BEST_LIST="${LIB_DIR}/fast_vdd1v2_basicCells.lib"
+export BEST_LIST="${LIB_HVT_DIR}/fast_vdd1v2_basicCells_hvt.lib"
+# export LEF_LIST="${LEF_DIR}/gsclib045_tech.lef ${LEF_DIR}/gsclib045_macro.lef"
+export LEF_LIST="${LEF_DIR}/gsclib045_tech.lef ${LEF_DIR}/gsclib045_macro.lef ${LEF_HVT_DIR}/gsclib045_hvt_macro.lef"
 export WORST_CAP_LIST="${TECH_DIR_GPDK}/soce/gpdk045.basic.CapTbl"
 export QRC_LIST="${TECH_DIR_GPDK}/qrc/rcworst/qrcTechFile"
 export CAP_MAX="${WORST_CAP_LIST}" ;# mmmc - layout tool .view file
@@ -94,6 +100,9 @@ export BOTTOM_CORE_PINS="carry_i carry_o clk rst_n"
 module add cdn/ddi/ddi251
 module add cdn/xcelium/xcelium2509
 
+# Cria automaticamente as subpastas de relatórios e deliverables se não existirem
+mkdir -p "${BACKEND_DIR}/synthesis/reports/${CORNER}/${FREQ_MODE}"
+mkdir -p "${BACKEND_DIR}/synthesis/deliverables/${CORNER}/${FREQ_MODE}"
 
 # Para executar o XCELIUM
 cd "${FRONTEND_DIR}"
@@ -111,22 +120,22 @@ cd "${BACKEND_DIR}/synthesis/work"
 ## apenas o programa
 #genus -abort_on_error -lic_startup Genus_Synthesis -lic_startup_options Genus_Physical_Opt -log genus -overwrite
 # programa e carrega script para síntese automatizada
-# genus -abort_on_error \
-#       -lic_startup Genus_Synthesis \
-#       -lic_startup_options Genus_Physical_Opt \
-#       -log genus -overwrite \
-#       -files ${BACKEND_DIR}/synthesis/scripts/${DESIGNS}.tcl
+genus -abort_on_error \
+      -lic_startup Genus_Synthesis \
+      -lic_startup_options Genus_Physical_Opt \
+      -log genus -overwrite \
+      -files ${BACKEND_DIR}/synthesis/scripts/${DESIGNS}.tcl
 
 cd "${FRONTEND_DIR}"
 
-### run netlist (logic synthesis) with compiled SDF
-xrun -clean -timescale 1ns/10ps -mess -64bit -v200x -v93 -iocondsort \
-                                    ${TECH_DIR}/gsclib045/verilog/slow_vdd1v0_basicCells.v \
-                                    ${PROJECT_DIR}/backend/synthesis/deliverables/${DESIGNS}_${CORNER}.v \
-                                    Util_package.vhd \
-                                    ${DESIGNS}_tb.vhd \
-                                    -top ${DESIGNS}_tb \
-                                    -access +rwc -sdf_cmd_file ${PROJECT_DIR}/frontend/sdf_cmd_file.cmd \
-                                    -gui \
+# ### run netlist (logic synthesis) with compiled SDF
+# xrun -clean -timescale 1ns/10ps -mess -64bit -v200x -v93 -iocondsort \
+#                                     ${TECH_DIR}/gsclib045/verilog/slow_vdd1v0_basicCells.v \
+#                                     ${PROJECT_DIR}/backend/synthesis/deliverables/${DESIGNS}_${CORNER}.v \
+#                                     Util_package.vhd \
+#                                     ${DESIGNS}_tb.vhd \
+#                                     -top ${DESIGNS}_tb \
+#                                     -access +rwc -sdf_cmd_file ${PROJECT_DIR}/frontend/sdf_cmd_file.cmd \
+#                                     -gui \
 
 cd "${PROJECT_DIR}"

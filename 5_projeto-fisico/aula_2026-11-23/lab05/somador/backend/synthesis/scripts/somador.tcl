@@ -24,7 +24,7 @@ source ${PROJECT_DIR}/backend/synthesis/scripts/common/path.tcl
 # Load Tech File
 #-----------------------------------------------------------------------------
 source ${SCRIPT_DIR}/common/tech.tcl
-set_db [get_db library_domain *best] .default true
+# set_db [get_db library_domain *best] .default true
 
 #-----------------------------------------------------------------------------
 # Analyze RTL source (manually set; file_list.tcl is not covered in ELC1054)
@@ -78,6 +78,9 @@ report_timing -from a_i[0] -to sum_temp_reg[7]/D > ${RPT_DIR}/${CORNER}/${FREQ_M
 report_timing > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_timing.rpt
 report_gates > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_gates.rpt
 report_qor > ${RPT_DIR}/${CORNER}/${FREQ_MODE}/${HDL_NAME}_${FREQ_MODE}_${CORNER}_qor.rpt
+
+# Relatório de potência em microwatts (Lab 05)
+report_power -unit uW > ${RPT_DIR}/${HDL_NAME}_power_hvt.rpt
 
 # Gera o SDF compatível com o GPDK045 (merge_always + versão 2.1, conforme Slide 141)
 source ../scripts/common/sdf_width_wa.etf
