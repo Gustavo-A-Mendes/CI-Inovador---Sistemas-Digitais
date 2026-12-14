@@ -375,23 +375,23 @@ write_sdf -edge check_edge -map_setuphold merge_always -map_recrem split -map_re
 #-----------------------------------------------------------------------------
 write_def -floorplan -netlist -routing ${LAYOUT_DEV_DIR}/${DESIGNS}_layout.def
 
-suspend
-# use "resume" after "suspend"
+# suspend
+# # use "resume" after "suspend"
 
-#-----------------------------------------------------------------------------
-# (!) Simulate design and generate VDC file(s) so you can analyse power
-#-----------------------------------------------------------------------------
-# Xcelium: layout gate level simulation with SDF
-# Xcelium: need to create VCD files before use them in the power analysis
+# #-----------------------------------------------------------------------------
+# # (!) Simulate design and generate VDC file(s) so you can analyse power
+# #-----------------------------------------------------------------------------
+# # Xcelium: layout gate level simulation with SDF
+# # Xcelium: need to create VCD files before use them in the power analysis
 
 
-#-----------------------------------------------------------------------------
-# Power Analysis
-#-----------------------------------------------------------------------------
-# read VCD
-read_activity_file -format VCD -scope ${DESIGNS}_tb(verification)/DUV ../../../frontend/${DESIGNS}_layout_5kns.vcd -reset 
-report_power -power_unit uW -view analysis_normal_fast_min > ${LAYOUT_RPT_DIR}/layout_power_report_5kns_clkperiod-${period_clk}ns_fast.rpt
-report_power -power_unit uW -view analysis_normal_slow_max > ${LAYOUT_RPT_DIR}/layout_power_report_5kns_clkperiod-${period_clk}ns_slow.rpt
+# #-----------------------------------------------------------------------------
+# # Power Analysis
+# #-----------------------------------------------------------------------------
+# # read VCD
+# read_activity_file -format VCD -scope ${DESIGNS}_tb(verification)/DUV ../../../frontend/${DESIGNS}_layout_5kns.vcd -reset 
+# report_power -power_unit uW -view analysis_normal_fast_min > ${LAYOUT_RPT_DIR}/layout_power_report_5kns_clkperiod-${period_clk}ns_fast.rpt
+# report_power -power_unit uW -view analysis_normal_slow_max > ${LAYOUT_RPT_DIR}/layout_power_report_5kns_clkperiod-${period_clk}ns_slow.rpt
 #set_db power_view analysis_normal_fast_min
 #set_db power_corner max 
 
