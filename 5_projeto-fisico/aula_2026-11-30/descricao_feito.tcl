@@ -6,3 +6,6 @@
 # Os comandos adicionados foram:
 
 report_timing > ${LAYOUT_RPT_DIR}/${HDL_NAME}_timing.rpt
+report_area > ${LAYOUT_RPT_DIR}/${HDL_NAME}_area.rpt
+
+# O processo foi feito para o somador e o multiplierFSM

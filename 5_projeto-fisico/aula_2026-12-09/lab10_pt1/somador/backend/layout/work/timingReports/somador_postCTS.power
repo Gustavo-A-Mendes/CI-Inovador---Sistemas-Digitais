@@ -1,0 +1,97 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 23.38-s051_1 (64bit) 07/15/2026 14:30 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-14 15:11:45 (2026-Dec-14 18:11:45 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: somador
+*
+*	Liberty Libraries used: 
+*	        analysis_normal_slow_max: /tools/gpdk/gsclib045_all_v4.4/lan/flow/t1u1/reference_libs/GPDK045/gsclib045_all_v4.4/gsclib045/timing/slow_vdd1v0_basicCells.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:        0.9 
+*
+*       Power View : analysis_normal_slow_max
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile ./timingReports/somador_postCTS.power -leakage
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Leakage Power:         0.00000570 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Leakage       Percentage 
+                                Power         (%)        
+-----------------------------------------------------------------------------------------
+Sequential                     3.312e-06       58.14 
+Macro                                  0           0 
+IO                                     0           0 
+Combinational                  2.289e-06       40.18 
+Clock (Combinational)          9.547e-08       1.676 
+Clock (Sequential)                     0           0 
+-----------------------------------------------------------------------------------------
+Total                          5.696e-06         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Leakage       Percentage 
+                                Power         (%)        
+-----------------------------------------------------------------------------------------
+VDD                       0.9  5.696e-06         100 
+
+
+Clock                           Leakage       Percentage 
+                                Power         (%)        
+-----------------------------------------------------------------------------------------
+clk                            9.547e-08       1.676 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)   9.547e-08       1.676 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.002000 usec 
+Clock Toggle Rate:  1000.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:           sum_temp_reg[8] (DFFRHQX8):        3.702e-07 
+*                Highest Leakage Power:           sum_temp_reg[8] (DFFRHQX8):        3.702e-07 
+*          Total Cap:      4.75707e-13 F
+*          Total instances in design:    69
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+
+Total leakage power = 5.6963e-06 mW
+Cell usage statistics:  
+Library slow_vdd1v0 , 69 cells ( 100.000000%) , 5.6963e-06 mW ( 100.000000%  ) 

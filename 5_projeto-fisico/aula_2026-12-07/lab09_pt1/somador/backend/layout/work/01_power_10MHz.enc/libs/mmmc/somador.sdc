@@ -1,0 +1,1 @@
+/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-07/lab09_pt1/somador/backend/synthesis/constraints/somador.sdc
