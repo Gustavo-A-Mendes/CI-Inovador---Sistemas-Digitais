@@ -2,15 +2,10 @@
 # General design dependent variables
 #-----------------------------------------------------------------------------
 export PROJECT_DIR=$(pwd)
-# export DESIGNS="multiplierFSM" ;# put here the name of current design
+# export DESIGNS="somador" ;# put here the name of current design
 export DESIGNS=$(basename "$PROJECT_DIR")
 export BACKEND_DIR="${PROJECT_DIR}/backend"
-export FRONTEND_DIR=${PROJECT_DIR}/frontend
-export SOURCE_DIR=${FRONTEND_DIR}/sources
-export TEST_DIR=${FRONTEND_DIR}/tests
-export WORK_FRONT_DIR=${FRONTEND_DIR}/work
-export WORK_SYNT_DIR=${BACKEND_DIR}/synthesis/work
-
+export FRONTEND_DIR="${PROJECT_DIR}/frontend"
 export TECH_DIR=/tools/gpdk/gsclib045_all_v4.4/lan/flow/t1u1/reference_libs/GPDK045/gsclib045_all_v4.4 ;# technology dependent
 export TECH_DIR_GPDK=/tools/gpdk/gpdk045_v_6_0
 export LIB_DIR=${TECH_DIR}/gsclib045/timing
@@ -40,6 +35,8 @@ export slew_min_fall=0.164 ;# ns
 export slew_max_rise=0.264 ;# ns
 export slew_max_fall=0.252 ;# ns
 
+# export CORNER="worst" ;# worst, best
+export CORNER="${CORNER:-worst}" ;# worst, best
 FREQ_MODE="${FREQ_MODE:-10MHz}"
 
 case $FREQ_MODE in
@@ -96,27 +93,48 @@ export BOTTOM_CORE_PINS="start_i done_o clk rst"
 module add cdn/ddi/ddi251
 module add cdn/xcelium/xcelium2509
 
+# Controla qual etapa do Lab 10 rodar:
+#   layout -> Genus (síntese lógica) + Innovus (P&R até 06_drc.enc, .v, .sdf, .def)
+#   sim    -> Xcelium (simulação gate-level pós-layout com SDF + GUI para gerar VCD)
+#   power  -> Innovus (reabre 06_drc.enc, lê o VCD e gera os relatórios de potência)
+FLOW_STEP="${FLOW_STEP:-layout}"
 
-# Para executar o XCELIUM
-cd "${WORK_FRONT_DIR}"
-### run HDL
-#xrun -clean -64bit -v200x -timescale 1ns/10ps -v93 ${DESIGNS}.vhd Util_package.vhd ${DESIGNS}_tb.vhd -top ${DESIGNS}_tb -access +rwc -gui
-# xrun -clean -64bit -v200x -timescale 1ns/10ps -v93 ${DESIGNS}.vhd Util_package.vhd ${DESIGNS}_tb.vhd -top ${DESIGNS}_tb
-# xrun -clean -64bit -v200x -v93  ${RTL_FILES} ${TEST_DIR}/${DESIGNS}_tb.vhd \
+case "$FLOW_STEP" in
+  "layout")
+    # 1) Síntese Lógica (GENUS)
+    cd "${BACKEND_DIR}/synthesis/work"
+    genus -abort_on_error -lic_startup Genus_Synthesis -lic_startup_options Genus_Physical_Opt \
+          -log genus -overwrite -files "${BACKEND_DIR}/synthesis/scripts/${DESIGNS}.tcl"
+
+    # 2) Síntese Física até 06_drc.enc (INNOVUS)
+    cd "${BACKEND_DIR}/layout/work"
+    innovus -stylus -overwrite -file "${BACKEND_DIR}/layout/scripts/layout.tcl"
+    ;;
+
+  "sim")
+    # 3) Simulação Pós-Layout com SDF (XCELIUM + SimVision para exportar VCD)
+    cd "${FRONTEND_DIR}"
+    # xrun -clean -64bit -v200x -v93  ${RTL_FILES} ${TEST_DIR}/${DESIGNS}_tb.vhd \
 #                                 -top ${DESIGNS}_tb -access +rwc -gui
+    xrun -timescale 1ns/10ps -mess -64bit -v200x -v93 -iocondsort \
+         "${TECH_DIR}/gsclib045/verilog/slow_vdd1v0_basicCells.v" \
+         "${BACKEND_DIR}/layout/deliverables/${DESIGNS}_layout.v" \
+         "${FRONTEND_DIR}/${DESIGNS}_tb.vhd" -top "${DESIGNS}_tb" \
+         -access +rwc -sdf_cmd_file "${FRONTEND_DIR}/sdf_cmd_file_layout.cmd" -clean -gui
+    ;;
 
-# Para executar o GENUS
-cd ${PROJECT_DIR}/backend/synthesis/work
-## apenas o programa
-#genus -abort_on_error -lic_startup Genus_Synthesis -lic_startup_options Genus_Physical_Opt -log genus -overwrite
-# programa e carrega script para síntese automatizada
-genus -abort_on_error -lic_startup Genus_Synthesis -lic_startup_options Genus_Physical_Opt -log genus -overwrite -files ${PROJECT_DIR}/backend/synthesis/scripts/${DESIGNS}.tcl
+  "power")
+    # 4) Análise de Potência Pós-Layout lendo o VCD (INNOVUS)
+    cd "${BACKEND_DIR}/layout/work"
+    innovus -stylus -overwrite -log innovus_power \
+            -file "${BACKEND_DIR}/layout/scripts/power_analysis.tcl"
+    ;;
 
-# Para executar o INNOVUS
-cd ${PROJECT_DIR}/backend/layout/work
-## apenas o programa
-# innovus -stylus -overwrite
-innovus -stylus -overwrite -file ${PROJECT_DIR}/backend/layout/scripts/layout.tcl
+  *)
+    echo "FLOW_STEP inválido: '$FLOW_STEP'. Use: layout, sim ou power."
+    exit 1
+    ;;
+esac
 
-# Retornar a pasta raiz:
-cd ${PROJECT_DIR}/
+# Retornar à pasta raiz:
+cd "${PROJECT_DIR}/"

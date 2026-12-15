@@ -1,7 +1,7 @@
 (DELAYFILE
   (SDFVERSION  "OVI 3.0")
   (DESIGN      "multiplierFSM")
-  (DATE        "Mon Dec 14 16:38:13 -03 2026")
+  (DATE        "Tue Dec 15 11:51:04 -03 2026")
   (VENDOR      "Cadence, Inc.")
   (PROGRAM     "Genus(TM) Synthesis Solution")
   (VERSION     "23.18-s043_1")

@@ -1,0 +1,11 @@
+    Hinst Name       Module Name          Inst Count           Total Area
+----------------------------------------------------------------------
+somador                                           17              142.614
+ (Buffer)                                          0                0.000
+ (Inverter)                                        0                0.000
+ (Combinational)                                   8               41.040
+ (Flop)                                            9              101.574
+ (Latch)                                           0                0.000
+ (Clock Gate)                                      0                0.000
+ (Macro)                                           0                0.000
+ (Physical)                                        0                0.000

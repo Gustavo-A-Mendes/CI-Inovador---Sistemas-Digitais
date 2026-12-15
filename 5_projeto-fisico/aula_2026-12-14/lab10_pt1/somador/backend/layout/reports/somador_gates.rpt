@@ -1,0 +1,157 @@
+Set Default Frequency 100MHz.
+
+Begin Power Analysis
+
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+           0.9V	    VDD
+
+Warning:
+  There are 2 power/gnd nets that are not connected
+VSS VDD ...
+Use 'globalNetConnect' to define rail connections.
+** WARN:  (VOLTUS_POWR-2035): There are 2 power/gnd nets that are not connected
+VSS VDD ...
+Use 'globalNetConnect' to define rail connections.
+
+
+
+Begin Processing Timing Library for Power Calculation
+
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2742.72MB/4820.88MB/2742.72MB)
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2742.72MB/4820.88MB/2742.72MB)
+
+Begin Processing Timing Window Data for Power Calculation
+
+clk(10MHz) CK: assigning clock clk to net clk
+** INFO:  (VOLTUS_POWR-2054): Setting default frequency to the dominant frequency 10MHz.
+
+	To force set default frequency/period. Use either of the following command options:
+		set_power_analysis_mode        -default_frequency <frequency value>
+		set_default_switching_activity -period            <period value>.
+
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2742.72MB/4820.88MB/2742.72MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2742.88MB/4820.88MB/2742.88MB)
+
+Begin Processing Signal Activity
+
+
+Starting Levelizing
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT)
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 10%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 20%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 30%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 40%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 50%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 60%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 70%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 80%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 90%
+
+Finished Levelizing
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT)
+
+Starting Activity Propagation
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT)
+** INFO:  (VOLTUS_POWR-1356): No default input activity has been set. Defaulting to 0.2.
+Use 'set_default_switching_activity -input_activity' command to change the default activity value.
+
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 10%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 20%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 30%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 40%
+
+Finished Activity Propagation
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT)
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2743.19MB/4820.88MB/2743.19MB)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 0
+      # of cell(s) missing leakage table: 0
+      ----------------------------------------------------------
+
+
+
+Starting Calculating power
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT)
+ ... Calculating switching power
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 10%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 20%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 30%
+  Cannot locate supply power rail for net 'carry_o' of instance
+\sum_temp_reg[8] 
+  Cannot locate supply power rail for net 'sum_o[7]' of instance
+\sum_temp_reg[7] 
+  Cannot locate supply power rail for net 'sum_o[6]' of instance
+\sum_temp_reg[6] 
+  Cannot locate supply power rail for net 'sum_o[5]' of instance
+\sum_temp_reg[5] 
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 40%
+  Cannot locate supply power rail for net 'sum_o[4]' of instance
+\sum_temp_reg[4] 
+  only first five unconnected nets are listed...
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 50%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 60%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 70%
+ ... Calculating internal and leakage power
+** WARN:  (VOLTUS_POWR-2047): The power pin of the following cells is unable to make a connection with the external/physical rail for the cell instance in the design. Check that the PG pin name given in the .lib file is consistent with the PG pin name in the LEF file, and that the connections of the PG pin in .lib to the external rail have been specified. The power will be assigned to the default rail instead of the actual rail.
+
+POWER LEVEL         CELL                              INSTANCE
+VDD                 DFFRHQX8                          \sum_temp_reg[8] 
+VDD                 ADDFX1                            g512__2398
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 80%
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT): 90%
+
+Finished Calculating power
+2026-Nov-30 14:20:09 (2026-Nov-30 17:20:09 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2744.12MB/4820.88MB/2744.12MB)
+
+Begin Processing User Attributes
+
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=2744.28MB/4820.88MB/2744.28MB)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2744.28MB/4820.88MB/2744.28MB)
+
+Ended Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=2744.28MB/4820.88MB/2744.28MB)
+
+Library cell information:
+ --------------------------------------
+| Cell     |  Instance  |  Area(um^2)  |
+|--------------------------------------|
+| ADDFX1   |          8 |       41.040 | 
+| DFFRHQX8 |          9 |      101.574 | 
+|--------------------------------------|
+| Total    |         17 |      142.614 |
+ --------------------------------------
+Library cell type information:
+ -------------------------------------------------------
+| Cell Type        |   Instance   |        Area         |
+|                  |              |       um^2  |   %   |
+|-------------------------------------------------------|
+| Buffer           |            0 |       0.000 |   0.0 | 
+| Inverter         |            0 |       0.000 |   0.0 | 
+| Combinational    |            8 |      41.040 |  28.8 | 
+| Flop             |            9 |     101.574 |  71.2 | 
+| Multi-Bit Flop   |            0 |       0.000 |   0.0 | 
+| Latch            |            0 |       0.000 |   0.0 | 
+| Clock Gater      |            0 |       0.000 |   0.0 | 
+| Macro            |            0 |       0.000 |   0.0 | 
+| Physical Cell    |            0 |       0.000 |   0.0 | 
+|-------------------------------------------------------|
+| Total            |           17 |     142.614 | 100.0 | 
+ -------------------------------------------------------

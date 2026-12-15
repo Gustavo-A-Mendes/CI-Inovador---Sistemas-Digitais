@@ -8,6 +8,9 @@ set SCRIPT_DIR ${SYNT_DIR}/scripts
 set RPT_DIR ${SYNT_DIR}/reports
 set DEV_DIR ${SYNT_DIR}/deliverables
 set LAYOUT_DIR ${BACKEND_DIR}/layout
+set LAYOUT_RPT_DIR ${LAYOUT_DIR}/reports
+set LAYOUT_DEV_DIR ${LAYOUT_DIR}/deliverables
+set LAYOUT_SCRIPT_DIR ${LAYOUT_DIR}/scripts
 
 #-----------------------------------------------------------------------------
 # Setting rtl search directories

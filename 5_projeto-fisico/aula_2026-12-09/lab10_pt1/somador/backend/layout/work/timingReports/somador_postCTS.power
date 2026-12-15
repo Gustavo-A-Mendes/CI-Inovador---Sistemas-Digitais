@@ -2,7 +2,7 @@
 *	Innovus 23.38-s051_1 (64bit) 07/15/2026 14:30 (Linux 3.10.0-693.el7.x86_64)
 *	
 *
-* 	Date & Time:	2026-Dec-14 15:11:45 (2026-Dec-14 18:11:45 GMT)
+* 	Date & Time:	2026-Dec-15 09:58:08 (2026-Dec-15 12:58:08 GMT)
 *
 *----------------------------------------------------------------------------------------
 *
@@ -43,55 +43,41 @@
 
 Total Power 
 -----------------------------------------------------------------------------------------
-Total Leakage Power:         0.00000570 
+Total Leakage Power:         0.00000412 
 -----------------------------------------------------------------------------------------
 
 
 Group                           Leakage       Percentage 
                                 Power         (%)        
 -----------------------------------------------------------------------------------------
-Sequential                     3.312e-06       58.14 
+Sequential                     3.311e-06       80.38 
 Macro                                  0           0 
 IO                                     0           0 
-Combinational                  2.289e-06       40.18 
-Clock (Combinational)          9.547e-08       1.676 
+Combinational                  8.083e-07       19.62 
+Clock (Combinational)                  0           0 
 Clock (Sequential)                     0           0 
 -----------------------------------------------------------------------------------------
-Total                          5.696e-06         100 
+Total                           4.12e-06         100 
 -----------------------------------------------------------------------------------------
 
 
 Rail                  Voltage   Leakage       Percentage 
                                 Power         (%)        
 -----------------------------------------------------------------------------------------
-VDD                       0.9  5.696e-06         100 
-
-
-Clock                           Leakage       Percentage 
-                                Power         (%)        
------------------------------------------------------------------------------------------
-clk                            9.547e-08       1.676 
------------------------------------------------------------------------------------------
-Total (excluding duplicates)   9.547e-08       1.676 
------------------------------------------------------------------------------------------
-Clock: clk
-Clock Period: 0.002000 usec 
-Clock Toggle Rate:  1000.0000 Mhz 
-Clock Static Probability:  0.5000
-
+VDD                       0.9   4.12e-06         100 
 
 
 -----------------------------------------------------------------------------------------
 *	Power Distribution Summary: 
-*                Highest Average Power:           sum_temp_reg[8] (DFFRHQX8):        3.702e-07 
-*                Highest Leakage Power:           sum_temp_reg[8] (DFFRHQX8):        3.702e-07 
-*          Total Cap:      4.75707e-13 F
-*          Total instances in design:    69
+*                Highest Average Power:           sum_temp_reg[8] (DFFRHQX8):        3.679e-07 
+*                Highest Leakage Power:           sum_temp_reg[8] (DFFRHQX8):        3.679e-07 
+*          Total Cap:      4.33229e-13 F
+*          Total instances in design:    17
 *          Total instances in design with no power:     0
 *          Total instances in design with no activity:     0
 *          Total Fillers and Decap:     0
 -----------------------------------------------------------------------------------------
 
-Total leakage power = 5.6963e-06 mW
+Total leakage power = 4.11955e-06 mW
 Cell usage statistics:  
-Library slow_vdd1v0 , 69 cells ( 100.000000%) , 5.6963e-06 mW ( 100.000000%  ) 
+Library slow_vdd1v0 , 17 cells ( 100.000000%) , 4.11955e-06 mW ( 100.000000%  ) 

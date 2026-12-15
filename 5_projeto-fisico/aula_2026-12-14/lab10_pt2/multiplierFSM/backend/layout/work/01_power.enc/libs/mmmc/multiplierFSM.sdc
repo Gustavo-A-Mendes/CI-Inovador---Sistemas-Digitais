@@ -1,0 +1,1 @@
+/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-14/lab10_pt2/multiplierFSM/backend/synthesis/constraints/multiplierFSM.sdc

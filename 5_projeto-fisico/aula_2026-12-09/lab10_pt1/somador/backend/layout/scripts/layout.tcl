@@ -392,8 +392,8 @@ write_def -floorplan -netlist -routing ${LAYOUT_DEV_DIR}/${DESIGNS}_layout.def
 # read_activity_file -format VCD -scope ${DESIGNS}_tb(verification)/DUV ../../../frontend/${DESIGNS}_layout_5kns.vcd -reset 
 # report_power -power_unit uW -view analysis_normal_fast_min > ${LAYOUT_RPT_DIR}/layout_power_report_5kns_clkperiod-${period_clk}ns_fast.rpt
 # report_power -power_unit uW -view analysis_normal_slow_max > ${LAYOUT_RPT_DIR}/layout_power_report_5kns_clkperiod-${period_clk}ns_slow.rpt
-#set_db power_view analysis_normal_fast_min
-#set_db power_corner max 
+# set_db power_view analysis_normal_fast_min
+# set_db power_corner max 
 
 
 

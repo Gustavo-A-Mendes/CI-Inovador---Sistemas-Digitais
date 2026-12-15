@@ -25,7 +25,8 @@ set_db init_power_nets $NET_ONE
 set_db init_ground_nets $NET_ZERO
 read_mmmc ${LAYOUT_DIR}/scripts/${DESIGNS}.view
 read_physical -lef $LEF_LIST
-read_netlist ../../synthesis/deliverables/${DESIGNS}.v
+
+read_netlist ${DEV_DIR}/${DESIGNS}.v
 init_design
 
 
@@ -347,7 +348,7 @@ write_db 05_filler.enc
 #-----------------------------------------------------------------------------
 # Fix DRC violations after routing (some commands maybe optional)
 #-----------------------------------------------------------------------------
-check_drc -out_file ../reports/drc.rpt
+check_drc -out_file ${LAYOUT_RPT_DIR}/drc.rpt
 
 #-----------------------------------------------------------------------------
 # Check connectivity
@@ -362,37 +363,37 @@ write_db 06_drc.enc
 #-----------------------------------------------------------------------------
 # Write verilog to be used in Virtuoso
 #-----------------------------------------------------------------------------
-write_netlist ../deliverables/${DESIGNS}_layout.v
+write_netlist ${LAYOUT_DEV_DIR}/${DESIGNS}_layout.v
 
 #-----------------------------------------------------------------------------
 # Write SDF for gate level simulation and VCD creation
 #-----------------------------------------------------------------------------
-write_sdf -edge check_edge -map_setuphold merge_always -map_recrem split -map_removal -version 3.0 ../deliverables/${DESIGNS}_layout.sdf
+write_sdf -edge check_edge -map_setuphold merge_always -map_recrem split -map_removal -version 3.0 ${LAYOUT_DEV_DIR}/${DESIGNS}_layout.sdf
 
 #-----------------------------------------------------------------------------
 # Write DEF to be used in Virtuoso
 #-----------------------------------------------------------------------------
-write_def -floorplan -netlist -routing ../deliverables/${DESIGNS}_layout.def
+write_def -floorplan -netlist -routing ${LAYOUT_DEV_DIR}/${DESIGNS}_layout.def
 
-suspend
-# use "resume" after "suspend"
+# suspend
+# # use "resume" after "suspend"
 
-#-----------------------------------------------------------------------------
-# (!) Simulate design and generate VDC file(s) so you can analyse power
-#-----------------------------------------------------------------------------
-# Xcelium: layout gate level simulation with SDF
-# Xcelium: need to create VCD files before use them in the power analysis
+# #-----------------------------------------------------------------------------
+# # (!) Simulate design and generate VDC file(s) so you can analyse power
+# #-----------------------------------------------------------------------------
+# # Xcelium: layout gate level simulation with SDF
+# # Xcelium: need to create VCD files before use them in the power analysis
 
 
-#-----------------------------------------------------------------------------
-# Power Analysis
-#-----------------------------------------------------------------------------
-# read VCD
-read_activity_file -format VCD -scope ${DESIGNS}_tb(verification)/DUV ../../../frontend/${DESIGNS}_layout_5kns.vcd -reset 
-report_power -power_unit uW -view analysis_normal_fast_min > ../reports/layout_power_report_5kns_clkperiod-${period_clk}ns.rpt
-report_power -power_unit uW -view analysis_normal_slow_max > ../reports/layout_power_report_5kns_clkperiod-${period_clk}ns.rpt
-#set_db power_view analysis_normal_fast_min
-#set_db power_corner max 
+# #-----------------------------------------------------------------------------
+# # Power Analysis
+# #-----------------------------------------------------------------------------
+# # read VCD
+# read_activity_file -format VCD -scope ${DESIGNS}_tb(verification)/DUV ../../../frontend/${DESIGNS}_layout_5kns.vcd -reset 
+# report_power -power_unit uW -view analysis_normal_fast_min > ${LAYOUT_RPT_DIR}/layout_power_report_5kns_clkperiod-${period_clk}ns_fast.rpt
+# report_power -power_unit uW -view analysis_normal_slow_max > ${LAYOUT_RPT_DIR}/layout_power_report_5kns_clkperiod-${period_clk}ns_slow.rpt
+# set_db power_view analysis_normal_fast_min
+# set_db power_corner max 
 
 
 

@@ -266,6 +266,17 @@ write_db 03_cts_${FREQ_MODE}.enc
 #-----------------------------------------------------------------------------
 report_timing -output_format binary > preroute.mtarpt
 read_timing_debug_report preroute.mtarpt
+
+#-----------------------------------------------------------------------------
+# Relatórios de Área (Lab 09)
+#-----------------------------------------------------------------------------
+file mkdir "../reports"
+
+# 1. Área detalhada incluindo células físicas (fillers, se já inseridos)
+report_area -detail -include_physical -table_style vertical > "../reports/${DESIGNS}_${FREQ_MODE}_area_phys.rpt"
+
+# 2. Área detalhada apenas das células lógicas/ativas (Leaf Cells)
+report_area -detail -table_style vertical > "../reports/${DESIGNS}_${FREQ_MODE}_area_logic.rpt"
 # GUI: Timing -> Debug Timing
 
 

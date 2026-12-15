@@ -1,0 +1,382 @@
+(DELAYFILE
+  (SDFVERSION "3.0")
+  (DESIGN "somador")
+  (DATE "Tue Dec 15 09:58:32 2026")
+  (VENDOR "Cadence Design Systems, Inc.")
+  (PROGRAM "Innovus")
+  (VERSION "v23.38-s051_1 ((64bit) 07/15/2026 14:30 (Linux 3.10.0-693.el7.x86_64))")
+  (DIVIDER /)
+  (VOLTAGE 0.900000::0.900000)
+  (PROCESS "1.000000::1.000000")
+  (TEMPERATURE 125.000000::125.000000)
+  (TIMESCALE 1.0 ns)
+
+  (CELL
+    (CELLTYPE  "somador")
+    (INSTANCE)
+      (DELAY
+	(ABSOLUTE
+	(INTERCONNECT clk sum_temp_reg\[8\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT clk sum_temp_reg\[7\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT clk sum_temp_reg\[6\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT clk sum_temp_reg\[5\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT clk sum_temp_reg\[4\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT clk sum_temp_reg\[3\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT clk sum_temp_reg\[2\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT clk sum_temp_reg\[1\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT clk sum_temp_reg\[0\]/CK  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[8\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[7\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[6\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[5\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[4\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[3\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[2\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[1\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT rst_n sum_temp_reg\[0\]/RN  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT carry_i g526__3680/A  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT a_i[7] g512__2398/A  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT a_i[6] g514__5107/A  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT a_i[5] g516__6260/A  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT a_i[4] g518__4319/A  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT a_i[3] g520__8428/A  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT a_i[2] g522__5526/A  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT a_i[1] g524__6783/A  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT a_i[0] g526__3680/B  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT b_i[7] g512__2398/B  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT b_i[6] g514__5107/B  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT b_i[5] g516__6260/B  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT b_i[4] g518__4319/B  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT b_i[3] g520__8428/B  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT b_i[2] g522__5526/B  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT b_i[1] g524__6783/B  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT b_i[0] g526__3680/CI  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT sum_temp_reg\[8\]/Q carry_o  (0.001::0.001) (0.001::0.001))
+	(INTERCONNECT sum_temp_reg\[7\]/Q sum_o[7]  (0.001::0.001) (0.001::0.001))
+	(INTERCONNECT sum_temp_reg\[6\]/Q sum_o[6]  (0.001::0.001) (0.001::0.001))
+	(INTERCONNECT sum_temp_reg\[5\]/Q sum_o[5]  (0.001::0.001) (0.001::0.001))
+	(INTERCONNECT sum_temp_reg\[4\]/Q sum_o[4]  (0.001::0.001) (0.001::0.001))
+	(INTERCONNECT sum_temp_reg\[3\]/Q sum_o[3]  (0.001::0.001) (0.001::0.001))
+	(INTERCONNECT sum_temp_reg\[2\]/Q sum_o[2]  (0.001::0.001) (0.001::0.001))
+	(INTERCONNECT sum_temp_reg\[1\]/Q sum_o[1]  (0.001::0.001) (0.001::0.001))
+	(INTERCONNECT sum_temp_reg\[0\]/Q sum_o[0]  (0.002::0.002) (0.002::0.002))
+	(INTERCONNECT g526__3680/CO g524__6783/CI  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g526__3680/S sum_temp_reg\[0\]/D  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g524__6783/CO g522__5526/CI  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g524__6783/S sum_temp_reg\[1\]/D  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g522__5526/CO g520__8428/CI  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g522__5526/S sum_temp_reg\[2\]/D  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g520__8428/CO g518__4319/CI  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g520__8428/S sum_temp_reg\[3\]/D  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g518__4319/CO g516__6260/CI  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g518__4319/S sum_temp_reg\[4\]/D  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g516__6260/CO g514__5107/CI  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g516__6260/S sum_temp_reg\[5\]/D  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g514__5107/CO g512__2398/CI  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g514__5107/S sum_temp_reg\[6\]/D  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g512__2398/CO sum_temp_reg\[8\]/D  (0.000::0.000) (0.000::0.000))
+	(INTERCONNECT g512__2398/S sum_temp_reg\[7\]/D  (0.000::0.000) (0.000::0.000))
+	)
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[8\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.266::0.266))
+	(IOPATH CK Q  (0.359::0.359) (0.346::0.346))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.140::0.140) (-0.080::-0.080))
+	(SETUPHOLD (negedge D) (posedge CK) (0.083::0.083) (0.004::0.004))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[7\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.266::0.266))
+	(IOPATH CK Q  (0.359::0.359) (0.347::0.347))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.140::0.140) (-0.076::-0.076))
+	(SETUPHOLD (negedge D) (posedge CK) (0.081::0.081) (0.007::0.007))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "ADDFX1")
+    (INSTANCE  g512__2398)
+      (DELAY
+	(ABSOLUTE
+	(IOPATH A S  (0.388::0.392) (0.338::0.419))
+	(IOPATH A CO  (0.331::0.331) (0.284::0.284))
+	(IOPATH B S  (0.380::0.403) (0.327::0.407))
+	(IOPATH B CO  (0.323::0.323) (0.283::0.283))
+	(IOPATH CI S  (0.271::0.301) (0.215::0.283))
+	(IOPATH CI CO  (0.197::0.197) (0.186::0.186))
+	)
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[6\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.266::0.266))
+	(IOPATH CK Q  (0.359::0.359) (0.346::0.346))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.141::0.141) (-0.076::-0.076))
+	(SETUPHOLD (negedge D) (posedge CK) (0.082::0.082) (0.006::0.006))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "ADDFX1")
+    (INSTANCE  g514__5107)
+      (DELAY
+	(ABSOLUTE
+	(IOPATH A S  (0.393::0.400) (0.339::0.434))
+	(IOPATH A CO  (0.324::0.324) (0.277::0.277))
+	(IOPATH B S  (0.392::0.403) (0.327::0.422))
+	(IOPATH B CO  (0.316::0.316) (0.276::0.276))
+	(IOPATH CI S  (0.274::0.305) (0.219::0.286))
+	(IOPATH CI CO  (0.193::0.193) (0.181::0.181))
+	)
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[5\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.267::0.267))
+	(IOPATH CK Q  (0.360::0.360) (0.347::0.347))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.138::0.138) (-0.073::-0.073))
+	(SETUPHOLD (negedge D) (posedge CK) (0.078::0.078) (0.009::0.009))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "ADDFX1")
+    (INSTANCE  g516__6260)
+      (DELAY
+	(ABSOLUTE
+	(IOPATH A S  (0.378::0.384) (0.317::0.415))
+	(IOPATH A CO  (0.327::0.327) (0.280::0.280))
+	(IOPATH B S  (0.376::0.388) (0.306::0.403))
+	(IOPATH B CO  (0.319::0.319) (0.279::0.279))
+	(IOPATH CI S  (0.267::0.298) (0.211::0.279))
+	(IOPATH CI CO  (0.193::0.193) (0.182::0.182))
+	)
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[4\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.266::0.266))
+	(IOPATH CK Q  (0.359::0.359) (0.347::0.347))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.143::0.143) (-0.079::-0.079))
+	(SETUPHOLD (negedge D) (posedge CK) (0.084::0.084) (0.004::0.004))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "ADDFX1")
+    (INSTANCE  g518__4319)
+      (DELAY
+	(ABSOLUTE
+	(IOPATH A S  (0.388::0.394) (0.330::0.427))
+	(IOPATH A CO  (0.324::0.324) (0.277::0.277))
+	(IOPATH B S  (0.386::0.398) (0.318::0.415))
+	(IOPATH B CO  (0.316::0.316) (0.276::0.276))
+	(IOPATH CI S  (0.281::0.312) (0.227::0.294))
+	(IOPATH CI CO  (0.195::0.195) (0.183::0.183))
+	)
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[3\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.267::0.267))
+	(IOPATH CK Q  (0.360::0.360) (0.347::0.347))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.139::0.139) (-0.074::-0.074))
+	(SETUPHOLD (negedge D) (posedge CK) (0.079::0.079) (0.008::0.008))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "ADDFX1")
+    (INSTANCE  g520__8428)
+      (DELAY
+	(ABSOLUTE
+	(IOPATH A S  (0.389::0.395) (0.334::0.429))
+	(IOPATH A CO  (0.329::0.329) (0.283::0.283))
+	(IOPATH B S  (0.387::0.399) (0.322::0.417))
+	(IOPATH B CO  (0.322::0.322) (0.282::0.282))
+	(IOPATH CI S  (0.266::0.297) (0.210::0.278))
+	(IOPATH CI CO  (0.195::0.195) (0.184::0.184))
+	)
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[2\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.266::0.266))
+	(IOPATH CK Q  (0.359::0.359) (0.347::0.347))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.140::0.140) (-0.075::-0.075))
+	(SETUPHOLD (negedge D) (posedge CK) (0.080::0.080) (0.007::0.007))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "ADDFX1")
+    (INSTANCE  g522__5526)
+      (DELAY
+	(ABSOLUTE
+	(IOPATH A S  (0.390::0.396) (0.335::0.430))
+	(IOPATH A CO  (0.324::0.324) (0.276::0.276))
+	(IOPATH B S  (0.388::0.400) (0.323::0.418))
+	(IOPATH B CO  (0.316::0.316) (0.275::0.275))
+	(IOPATH CI S  (0.268::0.299) (0.212::0.280))
+	(IOPATH CI CO  (0.191::0.191) (0.178::0.178))
+	)
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[1\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.266::0.266))
+	(IOPATH CK Q  (0.359::0.359) (0.347::0.347))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.140::0.140) (-0.075::-0.075))
+	(SETUPHOLD (negedge D) (posedge CK) (0.080::0.080) (0.007::0.007))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "ADDFX1")
+    (INSTANCE  g524__6783)
+      (DELAY
+	(ABSOLUTE
+	(IOPATH A S  (0.382::0.388) (0.321::0.418))
+	(IOPATH A CO  (0.325::0.325) (0.277::0.277))
+	(IOPATH B S  (0.380::0.392) (0.310::0.407))
+	(IOPATH B CO  (0.317::0.317) (0.276::0.276))
+	(IOPATH CI S  (0.275::0.305) (0.218::0.287))
+	(IOPATH CI CO  (0.195::0.195) (0.183::0.183))
+	)
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "DFFRHQX8")
+    (INSTANCE  sum_temp_reg\[0\])
+      (DELAY
+	(ABSOLUTE
+	(IOPATH RN Q  () (0.268::0.268))
+	(IOPATH CK Q  (0.361::0.361) (0.348::0.348))
+	)
+      )
+      (TIMINGCHECK
+	(WIDTH (negedge RN) (0.602::0.602))
+	(HOLD (posedge RN) (posedge CK) (0.124::0.124))
+	(RECOVERY (posedge RN) (posedge CK) (0.000::0.000))
+	(SETUPHOLD (posedge D) (posedge CK) (0.134::0.134) (-0.069::-0.069))
+	(SETUPHOLD (negedge D) (posedge CK) (0.073::0.073) (0.014::0.014))
+	(WIDTH (posedge CK) (0.149::0.149))
+	(WIDTH (negedge CK) (0.124::0.124))
+      )
+  )
+
+  (CELL
+    (CELLTYPE  "ADDFX1")
+    (INSTANCE  g526__3680)
+      (DELAY
+	(ABSOLUTE
+	(IOPATH A S  (0.383::0.389) (0.326::0.421))
+	(IOPATH A CO  (0.328::0.328) (0.281::0.281))
+	(IOPATH B S  (0.381::0.393) (0.315::0.410))
+	(IOPATH B CO  (0.320::0.320) (0.280::0.280))
+	(IOPATH CI S  (0.363::0.386) (0.291::0.381))
+	(IOPATH CI CO  (0.307::0.307) (0.278::0.278))
+	)
+      )
+  )
+)
