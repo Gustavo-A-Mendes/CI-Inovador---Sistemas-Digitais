@@ -1,0 +1,67 @@
+@(#)$CDS: nvn_64 version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/2024 02:58 (sjfdcl1127) $
+sub-version 4.1_USR7_main, integ signature 2024-07-08-0220
+run on CI-03 at Wed Dec 16 17:50:44 2026
+
+Schematic                         | Layout                         | Status
+-------------------------------------------------------------------------------
+NOR4X2 schematic gsclib045        | NOR4X2 layout gsclib045        | matched
+NOR4X1 schematic gsclib045        | NOR4X1 layout gsclib045        | matched
+AO22XL schematic gsclib045        | AO22XL layout gsclib045        | matched
+CLKBUFX2 schematic gsclib045      | CLKBUFX2 layout gsclib045      | matched
+DLY1X1 schematic gsclib045        | DLY1X1 layout gsclib045        | matched
+MX2XL schematic gsclib045         | MX2XL layout gsclib045         | matched
+DLY1X4 schematic gsclib045        | DLY1X4 layout gsclib045        | matched
+DFFRHQX1 schematic gsclib045      | DFFRHQX1 layout gsclib045      | matched
+INVX1 schematic gsclib045         | INVX1 layout gsclib045         | matched
+MX2X1 schematic gsclib045         | MX2X1 layout gsclib045         | matched
+CLKMX2X2 schematic gsclib045      | CLKMX2X2 layout gsclib045      | matched
+INVXL schematic gsclib045         | INVXL layout gsclib045         | matched
+INVX2 schematic gsclib045         | INVX2 layout gsclib045         | matched
+NAND2XL schematic gsclib045       | NAND2XL layout gsclib045       | matched
+NAND3BX1 schematic gsclib045      | NAND3BX1 layout gsclib045      | matched
+NOR2BX1 schematic gsclib045       | NOR2BX1 layout gsclib045       | matched
+ADDFX1 schematic gsclib045        | ADDFX1 layout gsclib045        | matched
+NAND3BXL schematic gsclib045      | NAND3BXL layout gsclib045      | matched
+NAND2BXL schematic gsclib045      | NAND2BXL layout gsclib045      | matched
+XOR2XL schematic gsclib045        | XOR2XL layout gsclib045        | matched
+ADDHX1 schematic gsclib045        | ADDHX1 layout gsclib045        | matched
+OAI2BB1X1 schematic gsclib045     | OAI2BB1X1 layout gsclib045     | matched
+XNOR2X1 schematic gsclib045       | XNOR2X1 layout gsclib045       | matched
+OR2XL schematic gsclib045         | OR2XL layout gsclib045         | matched
+NOR2XL schematic gsclib045        | NOR2XL layout gsclib045        | matched
+OAI31X1 schematic gsclib045       | OAI31X1 layout gsclib045       | matched
+AOI21XL schematic gsclib045       | AOI21XL layout gsclib045       | matched
+AND2XL schematic gsclib045        | AND2XL layout gsclib045        | matched
+NOR2BXL schematic gsclib045       | NOR2BXL layout gsclib045       | matched
+NOR3BXL schematic gsclib045       | NOR3BXL layout gsclib045       | matched
+CLKINVX20 schematic gsclib045     | CLKINVX20 layout gsclib045     | matched
+CLKBUFX20 schematic gsclib045     | CLKBUFX20 layout gsclib045     | matched
+multiplierFSM schematic MULTIPLIER| multiplierFSM layout MULTIPLIER| matched
+
+Schematic and Layout Match
+
+Schematic:
+  Library:MULTIPLIER
+  Cell   :multiplierFSM
+  View   :schematic
+
+Layout:
+  Library:MULTIPLIER
+  Cell   :multiplierFSM
+  View   :layout
+
+
+
+Extraction  Information
+--------------------
+     0 cells have 0 mal-formed device problems
+     0 cells have 0 label short problems
+     0 cells have 0 label open problems
+
+Mismatch  Information
+--------------------
+     0 cells have 0 Net mismatches
+     0 cells have 0 Device mismatches
+     0 cells have 0 Pin mismatches
+     0 cells have 0 Parameter mismatches
+

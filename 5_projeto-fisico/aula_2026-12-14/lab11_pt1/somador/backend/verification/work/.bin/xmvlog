@@ -1,0 +1,3 @@
+#!/bin/bash
+unset LD_LIBRARY_PATH
+exec "/tools/installs/XCELIUM2409/tools.lnx86/bin/64bit/xmvlog" "$@"

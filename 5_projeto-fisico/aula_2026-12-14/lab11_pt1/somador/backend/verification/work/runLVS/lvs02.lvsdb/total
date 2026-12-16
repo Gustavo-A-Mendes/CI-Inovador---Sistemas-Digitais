@@ -1,0 +1,5 @@
+; Assura generated file -- DO NOT EDIT --
+; Do NOT rely on the content of this file, it may change.
+;
+2 device net parameter pin rewire total
+1  5 (( ( S "somador layout SOMADOR" )( L "somador schematic SOMADOR" ) )(( 3 0 3 )( 1 1 1 )))

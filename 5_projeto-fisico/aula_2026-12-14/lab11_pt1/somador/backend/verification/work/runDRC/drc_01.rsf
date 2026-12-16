@@ -1,0 +1,26 @@
+;----------------------------------------------------------------------------
+; @(#)$CDS: assura version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/24 02:23 (sjfdcl1127) $
+; sub-version 4.1_USR7_main
+;----------------------------------------------------------------------------
+
+
+;----------------------------------------------------------------------------
+; avParameter Section
+; Created by the Assura UI
+;----------------------------------------------------------------------------
+
+avParameters(
+  ?inputLayout ( "df2" "SOMADOR" )
+  ?cellName "somador"
+  ?viewName "layout"
+  ?runName "drc_01"
+  ?workingDirectory "./runDRC"
+  ?technology "gpdk045_av"
+  ?techLib "./assura_tech.lib"
+  ?rulesFile "./assura/assuraDRC.rul"
+  ?avrpt t
+  ?dbuPerUU 2000.0
+  ?flagNon45 t
+  ?flagOffGrid (0.005 1.0)
+  ?joinPins top
+)

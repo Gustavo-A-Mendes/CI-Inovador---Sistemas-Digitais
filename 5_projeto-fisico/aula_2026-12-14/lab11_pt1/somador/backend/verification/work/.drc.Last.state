@@ -1,0 +1,126 @@
+;----------------------------------------------------------------------------
+; @(#)$CDS: assura version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/24 02:23 (sjfdcl1127) $
+; sub-version 4.1_USR7_main
+;----------------------------------------------------------------------------
+
+
+;----------------------------------------------------------------------------
+; Assura 3.2 DRC saved state
+;----------------------------------------------------------------------------
+
+
+
+vuiDRCFormTable = '(
+	format  "DFII"
+	vui2dbxor  nil
+	runName  "drc_01"
+	runDir  "/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-14/lab11_pt2/multiplierFSM/backend/verification/work/runDRC"
+	machineLoc  "local"
+	viewRules  t
+	technologyField  "gpdk045_av"
+	runsetField  "default"
+	rules  "/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-14/lab11_pt2/multiplierFSM/backend/verification/work/assura/assuraDRC.rul"
+	switches  ""
+	rsfInclude  ""
+	varTag  "None"
+	varVal  ""
+	varDefVal  ""
+	varDesc  ""
+	avView  nil
+	additionalFunctionsButton  nil
+	limitDRCswitcher  nil
+	library  "MULTIPLIERFSM"
+	cell  "multiplierFSM"
+	view  "layout"
+	saveExtracted  nil
+	extractedView  "drc_extracted"
+	areaButton  "Full"
+	rulesButton  t
+	rsfIncludeButton  nil
+)
+
+
+
+
+limitDrcCheckTable = '(
+	limitDRCTreatModeList  "include"
+	limitDRCFiltersList  "inputLayer"
+	layersListText  nil
+	limitDRCEditor  ""
+)
+
+
+
+
+vuiDRCFormVarTable = '(
+)
+
+
+additionalFunctionsFieldsTable = '(
+	AFflattenCellFlag  nil
+	AFjoinableNetsFlag  nil
+	AFoutFileFlag  nil
+	AFchangeLabelFlag  nil
+	AFdeleteCellTextFlag  nil
+)
+
+
+vuiDRCFormAdditionalFunctionsTable = '(
+     flattenCell  nil
+     joinableNets nil
+     changeLabel  nil
+     mustJoinNet  nil
+     outFile      nil
+     deleteCellText nil
+)
+
+;----------------------------------------------------------------------------
+; @(#)$CDS: assura version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/24 02:23 (sjfdcl1127) $
+; sub-version 4.1_USR7_main
+;----------------------------------------------------------------------------
+
+
+;----------------------------------------------------------------------------
+; Assura 3.2 Template Version 1
+;----------------------------------------------------------------------------
+
+vuiDRCOptions = '(
+     (( ?avrpt ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( avrpt t )
+             ( spacer "  " )
+             ( spacer2 "  " )
+             ( printError nil )
+             ( useOption nil )
+             ( maxErrorShapesPerCell 1000 )
+     )
+     (( ?dbuPerUU ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( dbuPerUU 2000.0 )
+     )
+     (( ?flagNon45 ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( flag t )
+     )
+     (( ?flagOffGrid ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( label "Flag Off Grid" )
+             ( gridSize 0.005 )
+             ( markerSize 1.0 )
+     )
+     (( ?joinPins ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( joinPins "Top" )
+     )
+)
+

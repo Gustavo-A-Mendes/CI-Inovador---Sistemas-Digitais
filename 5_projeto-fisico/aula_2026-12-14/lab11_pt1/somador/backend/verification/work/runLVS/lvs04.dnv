@@ -1,0 +1,8 @@
+vuiLVSdebugRunInfo = list( nil
+   'layoutLibrary "MULTIPLIERFSM"
+   'layoutCell "multiplierFSM"
+   'layoutView "layout"
+   'schematicLibrary "MULTIPLIERFSM"
+   'schematicCell "multiplierFSM"
+   'schematicView "schematic"
+)

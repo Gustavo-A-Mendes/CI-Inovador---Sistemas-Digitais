@@ -1,0 +1,22 @@
+================================================================================
+Rule No. 476 : METAL2.W.1: Metal2 width must be >= 0.08 um
+
+Real Error Count : 1; Flat Error Count : 1
+================================================================================
+
+--------------------------------------------------------------------------------
+Cell Name : somador layout SOMADOR
+
+                   Cell Errors    Real Errors   Cell Placements     Environments
+                             1              1                 1                1
+--------------------------------------------------------------------------------
+Env.  Env. Placements            X1           Y1          X2           Y2
+
+  1        1                  8.305       22.580       8.660       22.605
+
+Shape               Environments Status & Error Marker 
+
+          1           X1         Y1         X2         Y2
+
+   1      X        8.305     22.580      8.660     22.605
+
