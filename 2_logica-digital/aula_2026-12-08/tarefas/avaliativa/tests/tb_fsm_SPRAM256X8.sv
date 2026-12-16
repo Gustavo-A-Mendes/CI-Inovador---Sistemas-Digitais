@@ -2,8 +2,8 @@
 
 module tb_fsm_SPRAM256X8;
 
-    localparam logic [7:0] START_ADDR = 8'h00; // Ajuste para 8'hE0 se usar Hipótese B
-    localparam logic [7:0] READ_ADDR  = 8'h0A; // Ajuste para 8'hEA se usar Hipótese B
+    localparam logic [7:0] START_ADDR = 8'hE0;
+    localparam logic [7:0] READ_ADDR  = 8'hEA;
     localparam logic [7:0] START_DATA = 8'hE0;
     localparam logic [7:0] EXP_DATA   = START_DATA + (READ_ADDR - START_ADDR);
 

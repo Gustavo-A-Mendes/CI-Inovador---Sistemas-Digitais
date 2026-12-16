@@ -1,6 +1,6 @@
 module fsm_SPRAM256X8 #(
-    parameter logic [7:0] START_ADDR = 8'h00, // Hipótese B: alterar para 8'hE0
-    parameter logic [7:0] READ_ADDR  = 8'h0A, // Hipótese B: alterar para 8'hEA
+    parameter logic [7:0] START_ADDR = 8'hE0,
+    parameter logic [7:0] READ_ADDR  = 8'hEA,
     parameter logic [7:0] START_DATA = 8'hE0,
     parameter logic [4:0] NUM_WRITES = 5'd20
 )(
