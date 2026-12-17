@@ -1,0 +1,4 @@
+*WARNING* Multiple label discarded: "b_i<3>" at (11.3000, 23.7725) and "b_i<2>" on net C17.
+*WARNING* 1 net(s) with multi-label warning  found in cell 'somador layout SOMADOR'.
+*WARNING* Multiple label discarded: "b_i<3>" at (11.3000, 23.7725) and "b_i<2>" on net C17.
+*WARNING* 1 net(s) with multi-label warning  found in cell 'somador layout SOMADOR'.

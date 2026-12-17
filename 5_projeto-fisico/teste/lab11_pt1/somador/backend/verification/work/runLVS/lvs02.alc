@@ -1,0 +1,6 @@
+!<alc> v1 25
+0   16    0 FILL8 layout gsclib045
+0   15    0 FILL4 layout gsclib045
+0   10    0 DFFRHQX8 layout gsclib045
+0    9    0 ADDFX1 layout gsclib045
+0   17    0 somador layout SOMADOR

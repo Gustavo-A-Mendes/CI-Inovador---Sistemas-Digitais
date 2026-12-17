@@ -1,0 +1,47 @@
+    Hinst Name        Module Name                       Inst Count           Total Area
+------------------------------------------------------------------------------------
+multiplierFSM                                                  165              556.092
+ (Buffer)                                                       33               89.946
+ (Inverter)                                                     22               56.772
+ (Combinational)                                                83              202.122
+ (Flop)                                                         27              207.252
+ (Latch)                                                         0                0.000
+ (Clock Gate)                                                    0                0.000
+ (Macro)                                                         0                0.000
+ (Physical)                                                      0                0.000
+  CONTROL_PATH        ControlPath                               24               51.300
+  (Buffer)                                                       6               12.996
+  (Inverter)                                                     5                3.762
+  (Combinational)                                               10               16.074
+  (Flop)                                                         3               18.468
+  (Latch)                                                        0                0.000
+  (Clock Gate)                                                   0                0.000
+  (Macro)                                                        0                0.000
+  (Physical)                                                     0                0.000
+  DATA_PATH           DataPath_WIDTH8                          125              438.102
+  (Buffer)                                                      25               60.534
+  (Inverter)                                                     3                2.736
+  (Combinational)                                               73              186.048
+  (Flop)                                                        24              188.784
+  (Latch)                                                        0                0.000
+  (Clock Gate)                                                   0                0.000
+  (Macro)                                                        0                0.000
+  (Physical)                                                     0                0.000
+    DATA_PATH/REG_ACC RegisterNbits_WIDTH16_INIT_VALUE0         45              203.832
+   (Buffer)                                                     12               23.940
+   (Inverter)                                                    1                1.368
+   (Combinational)                                              16               38.988
+   (Flop)                                                       16              139.536
+   (Latch)                                                       0                0.000
+   (Clock Gate)                                                  0                0.000
+   (Macro)                                                       0                0.000
+   (Physical)                                                    0                0.000
+    DATA_PATH/REG_COUNT RegisterNbits_WIDTH8_INIT_VALUE0          25               97.128
+   (Buffer)                                                      8               28.044
+   (Inverter)                                                    1                0.684
+   (Combinational)                                               8               19.152
+   (Flop)                                                        8               49.248
+   (Latch)                                                       0                0.000
+   (Clock Gate)                                                  0                0.000
+   (Macro)                                                       0                0.000
+   (Physical)                                                    0                0.000

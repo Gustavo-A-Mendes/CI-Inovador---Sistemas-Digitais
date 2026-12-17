@@ -1,0 +1,26 @@
+!<alc> v1 34
+0   57    0 XNOR2X1 layout gsclib045
+0   56    0 OR2XL layout gsclib045
+0   54    0 OAI2BB1X1 layout gsclib045
+0   52    0 NOR4X1 layout gsclib045
+0   49    0 NOR2BXL layout gsclib045
+0   45    0 NAND2BXL layout gsclib045
+0   44    0 MX2XL layout gsclib045
+0   43    0 MX2X1 layout gsclib045
+0   42    0 INVXL layout gsclib045
+0   39    0 INVX1 layout gsclib045
+0   38    0 FILL8 layout gsclib045
+0   37    0 FILL4 layout gsclib045
+0   35    0 FILL16 layout gsclib045
+0   33    0 DLY1X4 layout gsclib045
+0   32    0 DLY1X1 layout gsclib045
+0   31    0 DFFRHQX8 layout gsclib045
+0   30    0 DFFRHQX1 layout gsclib045
+0   29    0 CLKXOR2X1 layout gsclib045
+0   27    0 CLKINVX20 layout gsclib045
+0   25    0 CLKBUFX20 layout gsclib045
+0   24    0 CLKBUFX2 layout gsclib045
+0   23    0 BUFX2 layout gsclib045
+0   19    0 ADDHX1 layout gsclib045
+0   18    0 ADDFX1 layout gsclib045
+0   58    0 multiplierFSM layout MULTIPLIERFSM

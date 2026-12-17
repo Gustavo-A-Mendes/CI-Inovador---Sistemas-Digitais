@@ -1,0 +1,41 @@
+; Assura generated file -- DO NOT EDIT --
+; Do NOT rely on the content of this file, it may change.
+;
+2 statistics extraction device net pin parameter rewire total
+stat extr dev net pin param rewire total 
+none matched expanded errors param_err pin_err empty_sch empty_lay not_run 
+00000033
+31 multiplierFSM layout MULTIPLIER 1 0 0 0 1 135 1 164 1 185 1 210 1 235 1 264 1 286 1 315 1 339 1 363 1 384 1 409 1 434 1 455 1 479 1 503 1 523 1 543 1 563 1 583 1 603 1 623 1 643 1 663 1 683 1 704 1 725 1 749 1 774 1 798 1 825 1 850 1 878 1 902 1 927 1 951 1 978 1 1003 1 1031 1 1054 1 1079 1 1098 1 1121 1 1144 1 1167 1 1189 1 1215 1 1234 1 1257 1 1280 1 1302 1 1322 1 1342 1 1363 1 1382 1 1401 1 1421 1 1442
+23 NOR4X2 layout gsclib045 2 26 NOR4X2 schematic gsclib045 1 0
+23 NOR4X1 layout gsclib045 3 26 NOR4X1 schematic gsclib045 1 0
+23 AO22XL layout gsclib045 4 26 AO22XL schematic gsclib045 1 0
+25 CLKBUFX2 layout gsclib045 5 28 CLKBUFX2 schematic gsclib045 1 0
+23 DLY1X1 layout gsclib045 6 26 DLY1X1 schematic gsclib045 1 0
+22 MX2XL layout gsclib045 7 25 MX2XL schematic gsclib045 1 0
+23 DLY1X4 layout gsclib045 8 26 DLY1X4 schematic gsclib045 1 0
+25 DFFRHQX1 layout gsclib045 9 28 DFFRHQX1 schematic gsclib045 1 0
+22 INVX1 layout gsclib045 10 25 INVX1 schematic gsclib045 1 0
+22 MX2X1 layout gsclib045 11 25 MX2X1 schematic gsclib045 1 0
+25 CLKMX2X2 layout gsclib045 12 28 CLKMX2X2 schematic gsclib045 1 0
+22 INVXL layout gsclib045 13 25 INVXL schematic gsclib045 1 0
+22 INVX2 layout gsclib045 14 25 INVX2 schematic gsclib045 1 0
+24 NAND2XL layout gsclib045 15 27 NAND2XL schematic gsclib045 1 0
+25 NAND3BX1 layout gsclib045 16 28 NAND3BX1 schematic gsclib045 1 0
+24 NOR2BX1 layout gsclib045 17 27 NOR2BX1 schematic gsclib045 1 0
+23 ADDFX1 layout gsclib045 18 26 ADDFX1 schematic gsclib045 1 0
+25 NAND3BXL layout gsclib045 19 28 NAND3BXL schematic gsclib045 1 0
+25 NAND2BXL layout gsclib045 20 28 NAND2BXL schematic gsclib045 1 0
+23 XOR2XL layout gsclib045 21 26 XOR2XL schematic gsclib045 1 0
+23 ADDHX1 layout gsclib045 22 26 ADDHX1 schematic gsclib045 1 0
+26 OAI2BB1X1 layout gsclib045 23 29 OAI2BB1X1 schematic gsclib045 1 0
+24 XNOR2X1 layout gsclib045 24 27 XNOR2X1 schematic gsclib045 1 0
+22 OR2XL layout gsclib045 25 25 OR2XL schematic gsclib045 1 0
+23 NOR2XL layout gsclib045 26 26 NOR2XL schematic gsclib045 1 0
+24 OAI31X1 layout gsclib045 27 27 OAI31X1 schematic gsclib045 1 0
+24 AOI21XL layout gsclib045 28 27 AOI21XL schematic gsclib045 1 0
+23 AND2XL layout gsclib045 29 26 AND2XL schematic gsclib045 1 0
+24 NOR2BXL layout gsclib045 30 27 NOR2BXL schematic gsclib045 1 0
+24 NOR3BXL layout gsclib045 31 27 NOR3BXL schematic gsclib045 1 0
+26 CLKINVX20 layout gsclib045 32 29 CLKINVX20 schematic gsclib045 1 0
+26 CLKBUFX20 layout gsclib045 33 29 CLKBUFX20 schematic gsclib045 1 0
+31 multiplierFSM layout MULTIPLIER 1 34 multiplierFSM schematic MULTIPLIER 1 0

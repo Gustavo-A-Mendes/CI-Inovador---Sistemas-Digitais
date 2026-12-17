@@ -1,0 +1,6 @@
+Assura Errors & Warnings Search (PLEASE CAREFULLY REVIEW THESE MESSAGES)
+================================================================================
+WARNINGS & ERRORS found in Assura NVN Run Log file
+--------------------------------------------------------------------------------
+*ERROR* encountered while reading avCompareRules.
+*ERROR* Syntax errors in file '/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-14/lab11_pt2/multiplierFSM/backend/verification/work/runLVS/lvs01.rsf'

@@ -1,0 +1,39 @@
+@(#)$CDS: nvn_64 version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/2024 02:58 (sjfdcl1127) $
+sub-version 4.1_USR7_main, integ signature 2024-07-08-0220
+run on CI-03 at Wed Dec 16 14:56:03 2026
+
+Schematic                       | Layout                       | Status
+-------------------------------------------------------------------------------
+DFFRHQX8 schematic gsclib045    | DFFRHQX8 layout gsclib045    | matched    
+ADDFX1 schematic gsclib045      | ADDFX1 layout gsclib045      | matched    
+somador schematic SOMADOR       | somador layout SOMADOR       | errors      *
+
+Mismatch between Schematic and Layout
+   1 cell with errors
+   2 cells matched
+
+Schematic:
+  Library:SOMADOR
+  Cell   :somador
+  View   :schematic
+
+Layout:
+  Library:SOMADOR
+  Cell   :somador
+  View   :layout
+
+
+
+Extraction  Information
+--------------------
+     0 cells have 0 mal-formed device problems
+     1 cells have 2 label short problems
+     0 cells have 0 label open problems
+
+Mismatch  Information
+--------------------
+     1 cells have 1 Net mismatches
+     0 cells have 0 Device mismatches
+     1 cells have 2 Pin mismatches
+     0 cells have 0 Parameter mismatches
+

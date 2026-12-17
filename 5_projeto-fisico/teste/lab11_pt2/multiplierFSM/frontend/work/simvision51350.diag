@@ -1,0 +1,84 @@
+*** Message Type: info ***
+When: Mon Dec 14 09:20:22 AM -03 2026
+SimVision started.
+Version: TOOL:  simvision(64)   24.09-s001
+User: CI_INO-03
+Host: CI-03
+Platform: Linux/x86_64/5.14.0-741.34.1.el9_9.x86_64
+Started: Mon Dec 14 09:20:22 AM -03 2026
+Command: /tools/installs/XCELIUM2209/tools.lnx86/simvision/bin/64bit/simvision.exe -connect dc:CI-03:57263 -64BIT -nocopyright
+Work Directory: /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/work
+ 
+*** Message Type: info ***
+When: Mon Dec 14 09:20:22 AM -03 2026
+Create browser window: "Design Browser 1"
+ 
+*** Message Type: info ***
+When: Mon Dec 14 09:20:23 AM -03 2026
+Create console window: "Console"
+ 
+*** Message Type: info ***
+When: Mon Dec 14 09:20:23 AM -03 2026
+Connect to Simulator
+      Design: worklib.multiplierfsm_tb:sync
+   Languages: vhdl
+   Simulator: XM-Sim
+     Version: TOOL: xmsim(64)       24.09-s001
+        User: CI_INO-03
+        Host: CI-03
+Time Started: Mon Dec 14 09:20:20 AM -03 2026
+  Process ID: 51277
+   Directory: /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/work
+     Command: xrun -clean -64bit -v200x -v93 /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/RegisterNbits.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/ControlPath.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/DataPath.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/multiplierFSM.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/tests/multiplierFSM_tb.vhd -top multiplierFSM_tb -access +rwc -gui
+
+ 
+*** Message Type: info ***
+When: Mon Dec 14 09:20:24 AM -03 2026
+Create utility window: "Properties"
+ 
+*** Message Type: info ***
+When: Mon Dec 14 09:20:54 AM -03 2026
+Exit XM-Sim: user
+      Design: worklib.multiplierfsm_tb:sync
+   Languages: vhdl
+   Simulator: XM-Sim
+     Version: TOOL: xmsim(64)       24.09-s001
+        User: CI_INO-03
+        Host: CI-03
+Time Started: Mon Dec 14 09:20:20 AM -03 2026
+  Process ID: 51277
+   Directory: /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/work
+     Command: xrun -clean -64bit -v200x -v93 /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/RegisterNbits.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/ControlPath.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/DataPath.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/multiplierFSM.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/tests/multiplierFSM_tb.vhd -top multiplierFSM_tb -access +rwc -gui
+
+ 
+*** Message Type: error ***
+When: Mon Dec 14 09:20:55 AM -03 2026
+XM-Sim Crashed:
+      Design: worklib.multiplierfsm_tb:sync
+   Languages: vhdl
+   Simulator: XM-Sim
+     Version: TOOL: xmsim(64)       24.09-s001
+        User: CI_INO-03
+        Host: CI-03
+Time Started: Mon Dec 14 09:20:20 AM -03 2026
+  Process ID: 51277
+   Directory: /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/work
+     Command: xrun -clean -64bit -v200x -v93 /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/RegisterNbits.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/ControlPath.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/DataPath.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/multiplierFSM.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/tests/multiplierFSM_tb.vhd -top multiplierFSM_tb -access +rwc -gui
+      Design: worklib.multiplierfsm_tb:sync
+   Languages: vhdl
+   Simulator: XM-Sim
+     Version: TOOL:  xmsim(64)       24.09-s001
+        User: CI_INO-03
+        Host: CI-03
+Time Started: Mon Dec 14 09:20:20 AM -03 2026
+  Process ID: 51277
+   Directory: /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/work
+     Command: xrun -clean -64bit -v200x -v93 /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/RegisterNbits.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/ControlPath.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/DataPath.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/sources/multiplierFSM.vhd /home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-11-30/lab07_pt2/multiplierFSM/frontend/tests/multiplierFSM_tb.vhd -top multiplierFSM_tb -access +rwc -gui
+
+Outstanding STRAP Requests:
+        strap::report enable out
+ 
+*** Message Type: info ***
+When: Mon Dec 14 09:20:58 AM -03 2026
+SimVision Exit.
+ 

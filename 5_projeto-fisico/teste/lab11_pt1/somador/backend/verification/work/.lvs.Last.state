@@ -1,0 +1,206 @@
+;----------------------------------------------------------------------------
+; @(#)$CDS: assura version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/24 02:23 (sjfdcl1127) $
+; sub-version 4.1_USR7_main
+;----------------------------------------------------------------------------
+
+
+;----------------------------------------------------------------------------
+; Assura 3.2 LVS saved state
+;----------------------------------------------------------------------------
+
+
+
+vuiLVSFormTable = '(
+	schematicSource  "DFII"
+	layoutSource  "DFII"
+	runName  "lvs01"
+	runDir  "/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-14/lab11_pt2/multiplierFSM/backend/verification/work/runLVS"
+	machineLoc  "local"
+	viewRules  t
+	technologyField  "gpdk045_av"
+	runsetField  "default"
+	extract  "/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-14/lab11_pt2/multiplierFSM/backend/verification/work/assura/extract.rul"
+	compare  "/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-14/lab11_pt2/multiplierFSM/backend/verification/work/assura/compare.rul"
+	switches  ""
+	bind  ""
+	rsfInclude  "/home/CI_INO-03/Documents/Github/CI-Inovador---Sistemas-Digitais/5_projeto-fisico/aula_2026-12-14/lab11_pt2/multiplierFSM/backend/verification/work/assura/LVSinclude.rsf"
+	varTag  "None"
+	varVal  ""
+	varDefVal  ""
+	varDesc  ""
+	avView  nil
+	avCompareView  nil
+	additionalFunctionsButton  nil
+	existingSchNetlist  nil
+	layLibrary  "MULTIPLIERFSM"
+	layCell  "multiplierFSM"
+	layView  "layout"
+	layUseExistingNL  nil
+	extractButton  t
+	compareButton  t
+	bindButton  nil
+	rsfIncludeButton  t
+	schLibrary  "MULTIPLIERFSM"
+	schCell  "multiplierFSM"
+	schView  "schematic"
+	useVerilogTopCell  nil
+)
+
+
+
+
+vuiLVSFormVarTable = '(
+)
+
+
+additionalFunctionsFieldsTable = '(
+	AFflattenCellFlag  nil
+	AFjoinableNetsFlag  nil
+	AFoutFileFlag  nil
+	AFchangeLabelFlag  nil
+	AFmustJoinNetFlag  nil
+	AFdeleteCellTextFlag  nil
+)
+
+
+vuiLVSFormAdditionalFunctionsTable = '(
+     flattenCell  nil
+     joinableNets nil
+     changeLabel  nil
+     mustJoinNet  nil
+     outFile      nil
+     deleteCellText nil
+)
+
+
+
+vuiLVSschNLoptionFormTable = '(
+	templateFileOverride  nil
+	templateFile  ""
+	viewList  "auLvs schematic symbol"
+	stopList  "auLvs"
+	deviceInformation  ""
+	avSimName  ""
+	avMFactorPropName  ""
+	avVerilogRefLibName  ""
+	avCdlGlobalModeCyclic  "floating"
+	ignoreNamePrefix  (nil)
+	avErrorOnMissingMaster  (nil)
+	avUseModelPropOnInstance  (nil)
+	disableWildCardPG  (nil)
+	verilogBusMapIEEE  (t)
+	netlistCyclic  "CDL"
+	netlistFileHolding  ""
+	netlistLib  ""
+	netlistFile  nil
+	deviceInformationButton  nil
+)
+
+
+;----------------------------------------------------------------------------
+; @(#)$CDS: assura version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/24 02:23 (sjfdcl1127) $
+; sub-version 4.1_USR7_main
+;----------------------------------------------------------------------------
+
+
+;----------------------------------------------------------------------------
+; Assura 3.2 Template Version 1
+;----------------------------------------------------------------------------
+
+vuiLVSOptions = '(
+     (( ?avrpt ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( avrpt t )
+             ( spacer "  " )
+             ( spacer2 "  " )
+             ( printError nil )
+             ( useOption nil )
+             ( maxErrorShapesPerCell 1000 )
+     )
+     (( ?dbuPerUU ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( dbuPerUU 2000.0 )
+     )
+     (( ?joinPins ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( joinPins "Top" )
+     )
+     (( ?overwrite ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( overwrite t )
+     )
+     (( ?textLevel ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( label "textLevel" )
+             ( from 0 )
+             ( to 0 )
+     )
+     (( ?textPriOnly ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( textPriOnly t )
+     )
+     (( ?userUnits ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( userUnits "micron" )
+     )
+)
+
+;----------------------------------------------------------------------------
+; @(#)$CDS: assura version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/24 02:23 (sjfdcl1127) $
+; sub-version 4.1_USR7_main
+;----------------------------------------------------------------------------
+
+
+;----------------------------------------------------------------------------
+; Assura 3.2 Template Version 1
+;----------------------------------------------------------------------------
+
+vuiAVCGenOptions = '(
+     (( listXRef ) 
+             ( "view" t )
+             ( "edit" t )
+             ( "use" t )
+             ( listXRef t )
+     )
+)
+
+;----------------------------------------------------------------------------
+; @(#)$CDS: assura version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/24 02:23 (sjfdcl1127) $
+; sub-version 4.1_USR7_main
+;----------------------------------------------------------------------------
+
+
+;----------------------------------------------------------------------------
+; Assura 3.2 Template Version 1
+;----------------------------------------------------------------------------
+
+vuiAVCLayOptions = '(
+)
+
+;----------------------------------------------------------------------------
+; @(#)$CDS: assura version av4.1:Production:dfII23.1-64b:IC23.1-64b.ISR5.29 07/08/24 02:23 (sjfdcl1127) $
+; sub-version 4.1_USR7_main
+;----------------------------------------------------------------------------
+
+
+;----------------------------------------------------------------------------
+; Assura 3.2 Template Version 1
+;----------------------------------------------------------------------------
+
+vuiAVCSchOptions = '(
+)
+
