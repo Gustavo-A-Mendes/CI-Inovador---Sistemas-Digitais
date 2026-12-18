@@ -12,7 +12,7 @@ build/
 *.ip_user_files/
 *.gen/
 *.log*
-*.cmd*
+# *.cmd*
 *.jou
 *.str
 *.history*
@@ -22,7 +22,7 @@ build/
 # ==========================================
 # Saidas de simulacao e formas de onda
 *.vvp
-*.vcd
+# *.vcd
 *.fst
 *.ghw
 

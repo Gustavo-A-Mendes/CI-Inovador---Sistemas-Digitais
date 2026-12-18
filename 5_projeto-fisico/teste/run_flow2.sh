@@ -7,7 +7,7 @@ set -euo pipefail
 
 # Valores padrão (fallbacks seguros)
 CFG_FILE="./design.cfg"
-FLOW_STEP="layout"
+export FLOW_STEP="layout"
 FREQ_MODE="10MHz"
 CORNER="worst"
 VT_MODE="svt"
@@ -21,20 +21,76 @@ Uso: $0 [opções]
   -s <etapa>     Etapa desejada (padrão: layout):
                    rtl_compile : Apenas compila/elabora o RTL (Xcelium)
                    rtl_sim     : Simulação RTL com GUI (Xcelium)
-                   syn         : Apenas síntese lógica (Genus)
-                   syn_sim     : Simulação GLS pós-síntese lógica (Xcelium)
+                   synth         : Apenas síntese lógica (Genus)
+                   synth_sim     : Simulação GLS pós-síntese lógica (Xcelium)
                    layout      : Síntese lógica (Genus) + P&R (Innovus)
-                   sim         : Simulação GLS pós-layout (Xcelium)
+                   layout_sim         : Simulação GLS pós-layout (Xcelium)
                    power       : Análise de potência pós-layout (Innovus)
                    verify      : Verificação física (Virtuoso)
   -f <freq>      Frequência: 10MHz | 100MHz | 500MHz | 1000MHz (padrão: 10MHz)
   -k <corner>    Corner: worst | best (padrão: worst)
   -v <vt>        Bibliotecas VT: svt | hvt | lvt | multi (padrão: svt)
-  -d             Desabilita anotação SDF nas simulações GLS (syn_sim / sim)
+  -d             Desabilita anotação SDF nas simulações GLS (synth_sim / layout_sim)
   -n             Dry-run: apenas exibe os comandos e variáveis sem executar
   -h             Mostra esta ajuda
 EOF
     exit 0
+}
+
+# -----------------------------------------------------------------------------
+# Verifica se arquivos obrigatórios existem antes de rodar uma etapa.
+# Uso: check_prereqs "<etapa_sugerida>" "<arquivo1>" "<arquivo2>" ...
+# -----------------------------------------------------------------------------
+check_prereqs() {
+    local suggested_step="$1"
+    shift # Remove o 1º argumento; o restante ($@) vira a lista de arquivos
+    local missing=()
+
+    for file in "$@"; do
+        if [[ ! -e "$file" ]]; then
+            missing+=("$file")
+        fi
+    done
+
+    if [[ "${#missing[@]}" -gt 0 ]]; then
+        echo "------------------------------------------------------------" >&2
+        echo "ERRO: Pré-requisitos não encontrados para a etapa '$FLOW_STEP':" >&2
+        for m in "${missing[@]}"; do
+            echo "  - $m" >&2
+        done
+        echo "SUGESTÃO: Execute primeiro: $suggested_step" >&2
+        echo "------------------------------------------------------------" >&2
+        exit 1
+    fi
+}
+
+# -----------------------------------------------------------------------------
+# Gera o sdf_cmd_auto.cmd dinamicamente em frontend/work/
+# Uso: generate_sdf_cmd "<caminho_do_sdf>"
+# -----------------------------------------------------------------------------
+generate_sdf_cmd() {
+    local sdf_file="$1"
+    local tag="$2"
+    local sdf_cmd_out="${FRONTEND_SCRIPT_DIR}/sdf_cmd_${tag}.cmd"
+
+    if [[ "$DRY_RUN" -eq 1 ]]; then
+        echo "[DRY-RUN] Geraria '${sdf_cmd_out}' apontando para '${sdf_file}' (SCOPE=${VCD_SCOPE})"
+    else
+        mkdir -p "${FRONTEND_SCRIPT_DIR}"
+        cat <<EOF > "${sdf_cmd_out}"
+// SDF command file frontend/sdf_cmd_auto.cmd
+
+COMPILED_SDF_FILE = "${sdf_file}"
+SCOPE = "${VCD_SCOPE}"
+LOG_FILE = "sdf.log",
+MTM_CONTROL = "MAXIMUM"
+SCALE_FACTORS = "1.0:1.0:1.0",
+SCALE_TYPE = "FROM_MTM";
+
+// END OF FILE: frontend/sdf_cmd_auto.cmd
+EOF
+    fi
+    SDF_ARGS=(-sdf_cmd_file "${sdf_cmd_out}")
 }
 
 # Processa as flags da linha de comando
@@ -66,6 +122,14 @@ source "$CFG_FILE"
 export PROJECT_DIR="$(pwd)"
 export BACKEND_DIR="${PROJECT_DIR}/backend"
 export FRONTEND_DIR="${PROJECT_DIR}/frontend"
+
+# Subpastas do Frontend
+export FRONTEND_SOURCE_DIR="${FRONTEND_DIR}/sources"
+export FRONTEND_TEST_DIR="${FRONTEND_DIR}/tests"
+export FRONTEND_SIM_DIR="${FRONTEND_DIR}/simulations"
+export FRONTEND_SCRIPT_DIR="${FRONTEND_DIR}/scripts"
+export FRONTEND_WORK_DIR="${FRONTEND_DIR}/work"
+
 export TECH_DIR="/tools/gpdk/gsclib045_all_v4.4/lan/flow/t1u1/reference_libs/GPDK045/"
 export TECH_DIR_GPDK="/tools/gpdk/gpdk045_v_6_0"
 export LIB_DIR="${TECH_DIR}/gsclib045_all_v4.4/gsclib045/timing"
@@ -177,29 +241,40 @@ echo " Corner: $CORNER  | VT: $VT_MODE | SDF: $USE_SDF | Dry-run: $DRY_RUN"
 echo " RTL_FILES: $RTL_FILES"
 echo "============================================================"
 
-if [[ "$DRY_RUN" -eq 0 ]]; then
-    module add cdn/ddi/ddi251
-    module add cdn/xcelium/xcelium2509
-fi
+# if [[ "$DRY_RUN" -eq 0 ]]; then
+#     module add cdn/ddi/ddi251
+#     module add cdn/xcelium/xcelium2509
+# fi
 
 case "$FLOW_STEP" in
     rtl_compile)
-        cd "${FRONTEND_DIR}" || exit 1
-        # -elaborate compila e verifica hierarquia sem rodar a simulação
+        check_prereqs "Verifique RTL_FILES_LIST no design.cfg e o testbench em frontend/tests/" \
+            "${RTL_EXPANDED[@]}" "${FRONTEND_TEST_DIR}/${DESIGNS}_tb.vhd"
+
+        mkdir -p "${FRONTEND_WORK_DIR}"
+        cd "${FRONTEND_WORK_DIR}" || exit 1
         run_cmd xrun -timescale 1ns/10ps -mess -64bit -v200x -v93 -iocondsort \
             -elaborate -clean \
-            "${RTL_EXPANDED[@]}" Util_package.vhd "${DESIGNS}_tb.vhd" \
+            "${RTL_EXPANDED[@]}" "${FRONTEND_TEST_DIR}/${DESIGNS}_tb.vhd" \
             -top "${DESIGNS}_tb"
         ;;
 
     rtl_sim)
-        cd "${FRONTEND_DIR}" || exit 1
+        check_prereqs "Verifique RTL_FILES_LIST no design.cfg e o testbench em frontend/tests/" \
+            "${RTL_EXPANDED[@]}" "${FRONTEND_TEST_DIR}/${DESIGNS}_tb.vhd"
+
+        mkdir -p "${FRONTEND_WORK_DIR}"
+        cd "${FRONTEND_WORK_DIR}" || exit 1
         run_cmd xrun -timescale 1ns/10ps -mess -64bit -v200x -v93 -iocondsort \
-            "${RTL_EXPANDED[@]}" Util_package.vhd "${DESIGNS}_tb.vhd" \
+            "${RTL_EXPANDED[@]}" "${FRONTEND_TEST_DIR}/${DESIGNS}_tb.vhd" \
             -top "${DESIGNS}_tb" -access +rwc -clean -gui
         ;;
 
-    syn)
+    synth)
+        check_prereqs "Verifique o RTL em frontend/sources/ e o script em backend/synthesis/scripts/" \
+            "${RTL_EXPANDED[@]}" \
+            "${BACKEND_DIR}/synthesis/scripts/${DESIGNS}.tcl"
+
         cd "${BACKEND_DIR}/synthesis/work" || exit 1
         run_cmd genus -abort_on_error -lic_startup Genus_Synthesis \
             -lic_startup_options Genus_Physical_Opt \
@@ -207,47 +282,89 @@ case "$FLOW_STEP" in
             -files "${BACKEND_DIR}/synthesis/scripts/${DESIGNS}.tcl"
         ;;
 
-    syn_sim)
-        cd "${FRONTEND_DIR}" || exit 1
+    synth_sim)
+        SYN_NETLIST="${BACKEND_DIR}/synthesis/deliverables/${DESIGNS}.v"
+        SYN_SDF="${BACKEND_DIR}/synthesis/deliverables/${DESIGNS}_worst_SPLIT.sdf"
+
+        REQ_FILES=(
+            "${VERILOG_LIBS[@]}"
+            "${SYN_NETLIST}"
+            "${FRONTEND_TEST_DIR}/Util_package.vhd"
+            "${FRONTEND_TEST_DIR}/${DESIGNS}_tb.vhd"
+        )
         # Monta flag de SDF opcional para GLS pós-síntese lógica
         SDF_ARGS=()
         if [[ "$USE_SDF" -eq 1 ]]; then
-            SDF_ARGS=(-sdf_cmd_file "${FRONTEND_DIR}/sdf_cmd_file_syn.cmd")
+            REQ_FILES+=("$SYN_SDF")
         fi
+
+        check_prereqs "$0 -s synth -f $FREQ_MODE -v $VT_MODE (ou use -d para ignorar o SDF)" \
+            "${REQ_FILES[@]}"
+
+        if [[ "$USE_SDF" -eq 1 ]]; then
+            generate_sdf_cmd "$SYN_SDF" "syn"
+        fi
+
+        mkdir -p "${FRONTEND_WORK_DIR}"
+        cd "${FRONTEND_WORK_DIR}" || exit 1
+        ln -sf "${FRONTEND_TEST_DIR}/vetor.txt" "${FRONTEND_WORK_DIR}/vetor.txt"
+
         run_cmd xrun -timescale 1ns/10ps -mess -64bit -v200x -v93 -iocondsort \
             "${VERILOG_LIBS[@]}" \
-            "${BACKEND_DIR}/synthesis/deliverables/${DESIGNS}.v" \
-            Util_package.vhd "${DESIGNS}_tb.vhd" -top "${DESIGNS}_tb" \
-            -access +rwc "${SDF_ARGS[@]}" -clean -gui
+            "${SYN_NETLIST}" \
+            "${FRONTEND_TEST_DIR}/Util_package.vhd" "${FRONTEND_TEST_DIR}/${DESIGNS}_tb.vhd" \
+            -top "${DESIGNS}_tb" -access +rwc "${SDF_ARGS[@]}" -clean -gui
         ;;
 
     layout)
-        cd "${BACKEND_DIR}/synthesis/work" || exit 1
-        run_cmd genus -abort_on_error -lic_startup Genus_Synthesis \
-            -lic_startup_options Genus_Physical_Opt \
-            -log genus -overwrite \
-            -files "${BACKEND_DIR}/synthesis/scripts/${DESIGNS}.tcl"
+        SYN_NETLIST="${BACKEND_DIR}/synthesis/deliverables/${DESIGNS}.v"
+
+        check_prereqs "$0 -s syn -f $FREQ_MODE -v $VT_MODE" \
+            "$SYN_NETLIST" \
+            "${BACKEND_DIR}/layout/scripts/layout.tcl"
 
         cd "${BACKEND_DIR}/layout/work" || exit 1
         run_cmd innovus -stylus -overwrite \
             -file "${BACKEND_DIR}/layout/scripts/layout.tcl"
         ;;
 
-    sim)
-        cd "${FRONTEND_DIR}" || exit 1
-        # Monta flag de SDF opcional para GLS pós-layout
+    layout_sim)
+        LAYOUT_NETLIST="${BACKEND_DIR}/layout/deliverables/${DESIGNS}_layout.v"
+        LAYOUT_SDF="${BACKEND_DIR}/layout/deliverables/${DESIGNS}_layout.sdf"
+
+        REQ_FILES=(
+            "${VERILOG_LIBS[@]}"
+            "${LAYOUT_NETLIST}"
+            "${FRONTEND_TEST_DIR}/Util_package.vhd"
+            "${FRONTEND_TEST_DIR}/${DESIGNS}_tb.vhd"
+        )
         SDF_ARGS=()
         if [[ "$USE_SDF" -eq 1 ]]; then
-            SDF_ARGS=(-sdf_cmd_file "${FRONTEND_DIR}/sdf_cmd_file_layout.cmd")
+            REQ_FILES+=("$LAYOUT_SDF")
         fi
+
+        check_prereqs "$0 -s layout -f $FREQ_MODE -v $VT_MODE (ou use -d para ignorar o SDF)" \
+            "${REQ_FILES[@]}"
+
+        if [[ "$USE_SDF" -eq 1 ]]; then
+            generate_sdf_cmd "$LAYOUT_SDF" "layout"
+        fi
+
+        mkdir -p "${FRONTEND_WORK_DIR}"
+        cd "${FRONTEND_WORK_DIR}" || exit 1
         run_cmd xrun -timescale 1ns/10ps -mess -64bit -v200x -v93 -iocondsort \
             "${VERILOG_LIBS[@]}" \
-            "${BACKEND_DIR}/layout/deliverables/${DESIGNS}_layout.v" \
-            Util_package.vhd "${DESIGNS}_tb.vhd" -top "${DESIGNS}_tb" \
-            -access +rwc "${SDF_ARGS[@]}" -clean -gui
+            "$LAYOUT_NETLIST" \
+            "${FRONTEND_TEST_DIR}/Util_package.vhd" "${FRONTEND_TEST_DIR}/${DESIGNS}_tb.vhd" \
+            -top "${DESIGNS}_tb" -access +rwc "${SDF_ARGS[@]}" -clean -gui
         ;;
 
     power)
+        check_prereqs "$0 -s layout (para gerar 06_drc.enc) e $0 -s sim (para exportar o VCD)" \
+            "${BACKEND_DIR}/layout/work/06_drc.enc" \
+            "${FRONTEND_SIM_DIR}/${DESIGNS}_layout_5kns.vcd" \
+            "${BACKEND_DIR}/layout/scripts/power_analysis.tcl"
+
         cd "${BACKEND_DIR}/layout/work" || exit 1
         run_cmd innovus -stylus -overwrite -log innovus_power \
             -file "${BACKEND_DIR}/layout/scripts/power_analysis.tcl"
@@ -283,3 +400,5 @@ EOF
         exit 1
         ;;
 esac
+
+cd "${PROJECT_DIR}"

@@ -1,0 +1,230 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# gera_pasta_projeto
+#
+# Cria a ramificação de pastas da pasta projeto:
+#
+#   <projeto>/
+#   ├── backend/                
+#   │   ├── layout/
+#   │   │   ├── constraints/    arquivo de restrições (.sdc)
+#   │   │   ├── deliverables/   arquivos gerados pela síntese (Ex.: netlist e atraso)
+#   │   │   ├── reports/        relatórios
+#   │   │   ├── scripts/        arquivos de automação (.sh|.tcl)
+#   │   │   │   └── common/     
+#   │   │   └── work/
+#   │   ├── synthesis/
+#   │   │   ├── constraints/
+#   │   │   ├── deliverables/
+#   │   │   ├── reports/
+#   │   │   ├── scripts/
+#   │   │   │   └── common/     
+#   │   │   └── work/  
+#   │   └── verification/
+#   │       └── work/ 
+#   ├── frontend/               
+#   │   ├── scripts/            arquivos de script
+#   │   ├── simulation/         arquivos de simulação
+#   │   ├── sources/            arquivos RTL
+#   │   ├── tests/              arquivos de teste
+#   │   └── work/               diretório para executar comandos (arquivos "lixo" serão gerados aqui)
+#   ├── libraries/               
+#   │   ├── lef/                
+#   │   ├── timing/             arquivos .lib
+#   │   └── verilog/            arquivos .v
+#   └── design.cfg
+#
+#   <projeto>/
+#   ├── build/               
+#   ├── libraries/               
+#   │   ├── lef/                
+#   │   ├── timing/             arquivos .lib
+#   │   └── verilog/            arquivos .v
+#   ├── scripts/               
+#   ├── outputs/               
+#   ├── sources/               
+#   └── tests/                
+#
+# USO:
+#   bash criar_estrutura.sh                  -> usa a pasta onde o script está salvo
+#   bash criar_estrutura.sh /caminho/projeto -> usa a pasta informada
+#
+# O nome do projeto é o nome da pasta (ex.: multiplierFSM).
+#
+# Arquivos que já existem NÃO são sobrescritos (para não perder suas edições).
+# Para sobrescrever tudo:  FORCE=1 bash criar_estrutura.sh
+# ==============================================================================
+set -euo pipefail
+
+usage() {
+    cat >&2 <<EOF
+Uso: $(basename "$0") [-s|--simple] <nome_do_projeto>
+
+Opções:
+  -s, --simple    Cria a estrutura simplificada (build, libraries, scripts, outputs, sources, tests)
+  -h, --help      Exibe esta ajuda
+EOF
+}
+
+# ------------------------------------------------------------------------------
+# Leitura de argumentos e flags
+# ------------------------------------------------------------------------------
+SIMPLE_MODE=0
+PROJECT_NAME=""
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -s|--simple)
+            SIMPLE_MODE=1
+            shift
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        -*)
+            echo "Erro: opção desconhecida '$1'." >&2
+            usage
+            exit 1
+            ;;
+        *)
+            if [[ -n "$PROJECT_NAME" ]]; then
+                echo "Erro: argumento extra inesperado '$1'." >&2
+                usage
+                exit 1
+            fi
+            PROJECT_NAME="$1"
+            shift
+            ;;
+    esac
+done
+
+# Validação de segurança: garante que o usuário informou o nome do projeto
+if [[ -z "$PROJECT_NAME" ]]; then
+    echo "Erro: informe o nome do projeto." >&2
+    usage
+    exit 1
+fi
+
+# Alerta de segurança: evita sobrescrever arquivos de um projeto que já existe
+if [[ -d "$PROJECT_NAME" ]]; then
+    echo "Erro: a pasta '$PROJECT_NAME' já existe. Abortando para evitar sobrescrita." >&2
+    exit 1
+fi
+
+FORCE="${FORCE:-0}"
+
+if [[ "$SIMPLE_MODE" -eq 1 ]]; then
+    MODE_LABEL="simples"
+    DIRECTORIES=(
+        "build"
+        "libraries/lef"
+        "libraries/timing"
+        "libraries/verilog"
+        "outputs"
+        "scripts"
+        "sources"
+        "tests"
+    )
+else
+    MODE_LABEL="completa"
+    DIRECTORIES=(
+        "backend/layout/constraints"
+        "backend/layout/deliverables"
+        "backend/layout/reports"
+        "backend/layout/scripts/common"
+        "backend/layout/work"
+        "backend/synthesis/constraints"
+        "backend/synthesis/deliverables"
+        "backend/synthesis/reports"
+        "backend/synthesis/scripts/common"
+        "backend/synthesis/work"
+        "backend/verification/work"
+        "frontend/scripts"
+        "frontend/simulations"
+        "frontend/sources"
+        "frontend/tests/vectors"
+        "frontend/work"
+        "libraries/lef"
+        "libraries/timing"
+        "libraries/verilog"
+    )
+
+    # ------------------------------------------------------------------------------
+    # Gera o template design.cfg na raiz do projeto (apenas no modo completo)
+    # ------------------------------------------------------------------------------
+    if [[ "$SIMPLE_MODE" -eq 0 ]]; then
+        DESIGN_BASENAME="$(basename "${PROJECT_NAME%/}")"
+        CFG_TARGET="${PROJECT_NAME}/design.cfg"
+
+        if can_write "${CFG_TARGET}"; then
+            cat > "${CFG_TARGET}" <<EOF
+# =============================================================================
+# Configuração específica do projeto: ${DESIGN_BASENAME}
+# Gerado automaticamente por $(basename "$0")
+# =============================================================================
+DESIGNS="${DESIGN_BASENAME}"
+HDL_NAME="\${DESIGNS}"
+MAIN_CLOCK_NAME="clk"
+MAIN_RST_NAME="rst_n"            # Ajuste para 'rst' se o reset for ativo alto
+
+# Lista de arquivos RTL (caminhos relativos a frontend/sources/)
+RTL_FILES_LIST=(
+    "Util_package.vhd"
+    "\${DESIGNS}.vhd"
+)
+
+# Pinos do core (dependentes da interface do RTL — ajuste conforme o circuito)
+LEFT_CORE_PINS=""
+TOP_CORE_PINS=""
+RIGHT_CORE_PINS=""
+BOTTOM_CORE_PINS="clk rst_n"
+
+# Escopo do testbench para leitura do VCD / anotação SDF
+VCD_SCOPE="\${DESIGNS}_tb/DUV"
+EOF
+        fi
+    fi
+fi
+
+echo "Projeto : ${PROJECT_NAME}"
+echo "Modo    : ${MODE_LABEL}"
+
+# ------------------------------------------------------------------------------
+# Cria as pastas
+# ------------------------------------------------------------------------------
+echo
+echo "Criando pastas..."
+for directory in "${DIRECTORIES[@]}"; do
+    mkdir -p "${PROJECT_NAME}/${directory}"
+    echo "  ${directory}"
+done
+
+# ------------------------------------------------------------------------------
+# Auxiliar: devolve sucesso se o arquivo pode ser escrito
+# ------------------------------------------------------------------------------
+can_write() {
+    if [[ -e "$1" && "${FORCE}" != "1" ]]; then
+        echo "  [já existe, mantido] ${1#"${PROJECT_NAME}"/}"
+        return 1
+    fi
+    echo "  [criado] ${1#"${PROJECT_NAME}"/}"
+    return 0
+}
+
+# ------------------------------------------------------------------------------
+# O Git não versiona pastas vazias: coloca um marcador (.gitkeep) apenas nas
+# pastas que ficaram vazias.
+# ------------------------------------------------------------------------------
+for directory in "${DIRECTORIES[@]}"; do
+    target="${PROJECT_NAME}/${directory}"
+    if [[ -z "$(ls -A "${target}")" ]]; then
+        cat > "${target}/.gitkeep" <<EOF
+Pasta: ${directory}
+Arquivo marcador para manter esta pasta no Git.
+EOF
+    fi
+done
+
+echo
+echo "Estrutura criada com sucesso!"
