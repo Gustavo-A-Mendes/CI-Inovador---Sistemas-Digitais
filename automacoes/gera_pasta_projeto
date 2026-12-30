@@ -37,7 +37,6 @@
 #   <projeto>/
 #   ├── build/               
 #   ├── libraries/               
-#   │   ├── lef/                
 #   │   ├── timing/             arquivos .lib
 #   │   └── verilog/            arquivos .v
 #   ├── scripts/               
@@ -118,7 +117,6 @@ if [[ "$SIMPLE_MODE" -eq 1 ]]; then
     MODE_LABEL="simples"
     DIRECTORIES=(
         "build"
-        "libraries/lef"
         "libraries/timing"
         "libraries/verilog"
         "outputs"

@@ -1,0 +1,27 @@
+===== DÚVIDAS SOBRE O PROJETO =====
+
+====================================================================================================
+--> DÚVIDAS DE LÓGICA
+====================================================================================================
+1. Como eu defino sinais de tensão, especialmente a negativa, para a saída da codificação/decodificação Manchester?
+
+2. Se tratando de módulos dependentes, se o reset "reset_m" do top_level já é síncrono ao clock "clk_m", também devo implementar essa sincronia dentro dos submódulos que usam esses sinais? ou não preciso me preocupar, pois essa característica já está garantida, pela implemetação no top_level?
+
+3. Pensando em um projeto final sintetizável de um divisor de clock modular (que pode ajustar a frequência do novo clock), é melhor que esse valor venha por parâmetros ou por sinal de entrada?
+
+
+
+====================================================================================================
+--> DÚVIDAS DE PROJETO
+====================================================================================================
+1. No projeto, se mostra necessário a divisão do clock de entrada (de 16 MHz) tanto em um clock base da codificação e decodificação (de 1 MHz) quanto possivelmente um clock de 2 MHz, para montar a codificação Manchester. Essa interpretação está correta? Eu devo fazer clocks derivados, ou gatilhos, para cada um desses "subclocks"? uso um contador (com uma variável de vários bits) para isso ou tem método melhor?
+
+2. Para a construção da FIFO, eu devo usar a memória SPRAM256X8 fornecida pelo professor, ou construir minha própria memória?
+
+3. O sinal de entrada "tx_dv" deve ser contabilizado de alguma forma?
+
+4. O sinal de saída "tx_pronto" é descrito como o sinal que ativa quando a transmissão de todas as palavras acabam. Essa descrição se refere ao grupo de palavras contemplada pela funcionalidade mínima "receber de 1 a 16 palavras na entrada de codificação" ou se refere a um sinal único geral, ativado ao final do uso do sistema? 
+
+5. Como o sync_t é manipulado? lógica interna, ou há algum sinal de entrada que define seu valor?
+
+6. Como é essa máquina de estados que o projeto pede?
