@@ -1,0 +1,40 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Wed Dec 30 22:47:33 2026
+[*]
+[dumpfile] "/home/gusta/desktop/github/CI-Inovador---Sistemas-Digitais/2_logica-digital/projeto_final/cod_decod_manchester/work/teste_codificador_manchester.vcd"
+[dumpfile_mtime] "Wed Dec 30 22:44:16 2026"
+[dumpfile_size] 102411
+[savefile] "/home/gusta/desktop/github/CI-Inovador---Sistemas-Digitais/2_logica-digital/projeto_final/cod_decod_manchester/work/sinais.gtkw"
+[timestart] 0
+[size] 1920 973
+[pos] -27 -24
+*-19.718029 1220000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] TOP.
+[treeopen] TOP.tb_codificador_manchester.
+[sst_width] 297
+[signals_width] 142
+[sst_expanded] 1
+[sst_vpaned_height] 287
+@29
+TOP.tb_codificador_manchester.clk_tb
+@28
+TOP.tb_codificador_manchester.reset_tb
+TOP.tb_codificador_manchester.sync_t_tb
+TOP.tb_codificador_manchester.gatilho_tb
+@22
+TOP.tb_codificador_manchester.bits_tb[15:0]
+@28
+TOP.tb_codificador_manchester.sync_tb
+TOP.tb_codificador_manchester.TX_tb
+TOP.tb_codificador_manchester.TX_n_tb
+TOP.tb_codificador_manchester.dut.trig_2MHz
+TOP.tb_codificador_manchester.dut.state_q[1:0]
+TOP.tb_codificador_manchester.dut.state_d[1:0]
+@22
+TOP.tb_codificador_manchester.dut.counter_q[5:0]
+TOP.tb_codificador_manchester.dut.counter_d[5:0]
+@28
+TOP.tb_codificador_manchester.dut.bit_lido
+[pattern_trace] 1
+[pattern_trace] 0
