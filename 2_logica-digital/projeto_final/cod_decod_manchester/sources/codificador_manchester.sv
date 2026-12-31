@@ -16,14 +16,13 @@ module codificador_manchester #(
     //      sync -> 6 bits, sinal de sincronização codificado para gerar a transição de sinal de 3 bit time
     //      bits -> 2*W bits, palavra de entrada codificada em manchester
     //      p    -> 1 bit, sinal de paridade impar
-    localparam W_FULL_WORD = 6 + 2*W + 1;
-    
-    logic   [$clog2(W_FULL_WORD)-1:0] counter_q, counter_d;
+    logic   [$clog2(2*W)-1:0] counter_q, counter_d;
 
     logic               trig_2MHz;
     logic   [5:0]       sync_codificado;
     logic   [(2*W)-1:0] bits_codificados;
     logic               paridade_impar;
+    logic   [1:0]       p_codificado;
     logic               bit_lido;
 
     // gerador do pulso de 2 MHz, para gerar as transições da codificação Manchester:
@@ -39,8 +38,9 @@ module codificador_manchester #(
         .manch_bits_o(bits_codificados)
     );
     
-    assign sync_codificado = (sync_t) ? 6'b111000 : 6'b000111;
-    assign paridade_impar = ~^bits_codificados;
+    assign sync_codificado  =   (sync_t) ? 6'b111000 : 6'b000111;
+    assign paridade_impar   =   ~^bits;
+    assign p_codificado     =   (paridade_impar) ? 2'b10 : 2'b01;
 
     typedef enum logic [1:0] { 
         ST_INIT     =   2'd0,
@@ -77,7 +77,7 @@ module codificador_manchester #(
             end 
 
             ST_PARIDADE: begin
-                bit_lido = paridade_impar;
+                bit_lido = p_codificado[(2-counter_q)-1];
             end
         endcase
     end
@@ -119,6 +119,7 @@ module codificador_manchester #(
                 TX_n    = ~bit_lido;
                 
                 if (counter_q == (2*W-1)) begin
+                    counter_d = 'd0;
                     state_d = ST_PARIDADE;
                 end
                 else begin
@@ -129,7 +130,14 @@ module codificador_manchester #(
             ST_PARIDADE: begin
                 TX      = bit_lido;
                 TX_n    = ~bit_lido;
-                state_d = ST_INIT;
+
+                if (counter_q == 'd1) begin
+                    counter_d = 'd0;
+                    state_d   = ST_INIT;
+                end
+                else begin
+                    state_d = ST_PARIDADE;
+                end
             end
 
             default: begin

@@ -1,0 +1,4 @@
+Vtb_decodificador_manchester___024root__DepSet_h01cc5df8__0__Slow.o: \
+ Vtb_decodificador_manchester___024root__DepSet_h01cc5df8__0__Slow.cpp \
+ Vtb_decodificador_manchester__pch.h \
+ Vtb_decodificador_manchester___024root.h

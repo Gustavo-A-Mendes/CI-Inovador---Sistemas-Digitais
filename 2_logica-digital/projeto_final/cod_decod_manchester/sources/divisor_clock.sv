@@ -1,6 +1,7 @@
 module divisor_clock #(
     parameter real BASE_FREQ = 16.0, // frequência em MHz
-    parameter real NEW_FREQ  = 1.0
+    parameter real NEW_FREQ  = 1.0,
+    parameter int  INIT_COUNT = 0     // 0 para TX; MAX_COUNT/2 para RX
 ) (
     input   logic           clk_i,
     input   logic           reset_i,
@@ -17,7 +18,7 @@ module divisor_clock #(
     always_ff @( posedge clk_i ) begin : GERADOR_TRIGGER_NEW_FREQ
         if (reset_i) begin
             clk_trig    <=  1'b0;
-            counter_q   <=  'd0;
+            counter_q   <=  W'(INIT_COUNT);
         end
         else begin
             clk_trig    <=  1'b0;

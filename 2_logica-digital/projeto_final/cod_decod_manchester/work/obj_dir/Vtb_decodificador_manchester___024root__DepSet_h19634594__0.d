@@ -1,0 +1,4 @@
+Vtb_decodificador_manchester___024root__DepSet_h19634594__0.o: \
+ Vtb_decodificador_manchester___024root__DepSet_h19634594__0.cpp \
+ Vtb_decodificador_manchester__pch.h Vtb_decodificador_manchester__Syms.h \
+ Vtb_decodificador_manchester___024root.h

@@ -1,0 +1,55 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Thu Dec 31 06:48:34 2026
+[*]
+[dumpfile] "/home/gusta/desktop/github/CI-Inovador---Sistemas-Digitais/2_logica-digital/projeto_final/cod_decod_manchester/work/teste_decodificador_manchester.vcd"
+[dumpfile_mtime] "Thu Dec 31 06:43:02 2026"
+[dumpfile_size] 81640
+[savefile] "/home/gusta/desktop/github/CI-Inovador---Sistemas-Digitais/2_logica-digital/projeto_final/cod_decod_manchester/work/sinais_decodificador.gtkw"
+[timestart] 0
+[size] 1920 973
+[pos] -27 -24
+*-19.899488 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] TOP.
+[treeopen] TOP.tb_decodificador_manchester.
+[treeopen] TOP.tb_decodificador_manchester.dut.
+[sst_width] 297
+[signals_width] 214
+[sst_expanded] 1
+[sst_vpaned_height] 287
+@28
+TOP.tb_decodificador_manchester.clk_tb
+TOP.tb_decodificador_manchester.reset_tb
+TOP.tb_decodificador_manchester.RX_tb
+TOP.tb_decodificador_manchester.RX_n_tb
+TOP.tb_decodificador_manchester.sync_tb
+@22
+TOP.tb_decodificador_manchester.dado_tb[15:0]
+@28
+TOP.tb_decodificador_manchester.dado_valido_tb
+TOP.tb_decodificador_manchester.paridade_ok_tb
+TOP.tb_decodificador_manchester.dut.trig_2MHz
+@29
+TOP.tb_decodificador_manchester.dut.p_detectado
+@28
+TOP.tb_decodificador_manchester.dut.nivel_lido
+TOP.tb_decodificador_manchester.dut.RX_sync[1:0]
+TOP.tb_decodificador_manchester.dut.RX_n_sync[1:0]
+@22
+TOP.tb_decodificador_manchester.dut.counter_q[4:0]
+TOP.tb_decodificador_manchester.dut.counter_d[4:0]
+TOP.tb_decodificador_manchester.dut.dado_codificado_q[31:0]
+TOP.tb_decodificador_manchester.dut.dado_codificado_d[31:0]
+@28
+TOP.tb_decodificador_manchester.dut.p_codificado_q[1:0]
+TOP.tb_decodificador_manchester.dut.p_codificado_d[1:0]
+@22
+TOP.tb_decodificador_manchester.dut.dado_d[15:0]
+@28
+TOP.tb_decodificador_manchester.dut.state_q[1:0]
+TOP.tb_decodificador_manchester.dut.state_d[1:0]
+@22
+TOP.tb_decodificador_manchester.dut.sync_codificado_q[5:0]
+TOP.tb_decodificador_manchester.dut.sync_codificado_d[5:0]
+[pattern_trace] 1
+[pattern_trace] 0

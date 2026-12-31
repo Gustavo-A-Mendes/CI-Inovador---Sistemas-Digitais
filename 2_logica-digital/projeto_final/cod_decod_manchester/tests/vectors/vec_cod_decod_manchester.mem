@@ -1,0 +1,18 @@
+// INJ_ERRO___SYNC_T___BITS (1 + 1 + 16 = 18 bits)
+
+// 185A (Comando/Status, sem erro)
+0___1___0001_1000_0101_1010
+// 1234 (Dado, sem erro)
+0___0___0001_0010_0011_0100
+// A55A (Dado, sem erro)
+0___0___1010_0101_0101_1010
+// DEAD (Comando/Status, sem erro)
+0___1___1101_1110_1010_1101
+// 0000 (Caso de borda: tudo zero, sem erro)
+0___0___0000_0000_0000_0000
+// FFFF (Caso de borda: tudo um, sem erro)
+0___1___1111_1111_1111_1111
+// 185A (Com injeção de erro na linha -> paridade_ok deve ser 0)
+1___1___0001_1000_0101_1010
+// 1234 (Com injeção de erro na linha -> paridade_ok deve ser 0)
+1___0___0001_0010_0011_0100

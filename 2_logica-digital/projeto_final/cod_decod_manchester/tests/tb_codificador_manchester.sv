@@ -7,7 +7,8 @@ module tb_codificador_manchester #(
     parameter   N = 4
 );
 
-    localparam  real PERIODO = (1000.0 / BASE_FREQ);
+    localparam  real PERIODO    = (1000.0 / BASE_FREQ);
+    localparam  int  W_FRAME    = 1+W;  // 17 bits (sync_t + bits)
     
     logic           clk_tb;    // 16 MHz
     logic           reset_tb;
@@ -18,9 +19,13 @@ module tb_codificador_manchester #(
     logic           TX_n_tb;
     logic           sync_tb;
 
-    logic   [(1+W)-1:0] vetor_teste [0:N-1];
+    logic   [W_FRAME-1:0]   vetor_teste [0:N-1];
 
-    codificador_manchester #(.W(W), .BASE_FREQ(BASE_FREQ), .BIT_FREQ(BIT_FREQ)) dut(
+    codificador_manchester #(
+        .W(W),
+        .BASE_FREQ(BASE_FREQ),
+        .BIT_FREQ(BIT_FREQ)
+    ) dut(
         .clk(clk_tb),
         .reset(reset_tb),
         .bits(bits_tb),
@@ -43,12 +48,7 @@ module tb_codificador_manchester #(
         $readmemb("../tests/vectors/vec_codificador_manchester.mem", vetor_teste);
     end
 
-    task automatic codifica_sinal();
-        
-    endtask //automatic
-
     initial begin
-        
         reset_tb    = 1'b1;
         bits_tb     = 'd0;
         sync_t_tb   = 1'b0;
@@ -79,7 +79,7 @@ module tb_codificador_manchester #(
     end
 
     always @(clk_tb) begin
-        $display("clk=%b \treset=%b \tgatilho=%b \tsync_t=%b \tbits=%h \tsync=%b \tTX=%b \tTX_n=%b",
-            clk_tb, reset_tb, gatilho_tb, sync_t_tb, bits_tb, sync_tb, TX_tb, TX_n_tb);
+        $display("time=%0t \tclk=%b \treset=%b \tgatilho=%b \tsync_t=%b \tbits=%h \tsync=%b \tTX=%b \tTX_n=%b",
+            $time, clk_tb, reset_tb, gatilho_tb, sync_t_tb, bits_tb, sync_tb, TX_tb, TX_n_tb);
     end
 endmodule

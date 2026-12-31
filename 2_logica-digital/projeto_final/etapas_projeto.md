@@ -23,17 +23,31 @@ Seguindo a estrutura de pinos determinadas pelo projeto, implementar o módulo c
 
 >**NOTA_02**: Talvez com máquina de estados, funcione.
 
-#### 2.1. Implementar o conversor BIT -> MANCHESTER [✅FEITO]
+#### 2.1. Implementar o conversor BIT -> MANCHESTER + Testbench [✅FEITO]
 Submódulo necessário para reduzir a complexidade do módulo codificador, contendo toda a lógica combinacional de conversão de um sinal de W bits, para um sinal codificado de 2W, transformando cada bit do sinal original em um par (01 ou 10), para representar a transição em meio ciclo.
 
-### 3. Implementar Módulo Decodificador Manchester + Testbench (decodificador_manchester.sv)
+### 3. Implementar Módulo Decodificador Manchester + Testbench (decodificador_manchester.sv) [✅FEITO]
 Seguindo a estrutura de pinos determinadas pelo projeto, implementar o módulo decodificador Manchester. Todos os sinais de controle e status exigidos devem estar funcionando de acordo com o esperado.
 
-### 4. Implementar Fila de Transmissão (FIFO) + Testbench (fifo.sv)
+>**NOTA_01**: Diferente do condificador, eu não tenho acesso a palavra codificada completa para descodificar. É necessário pegar os dados de RX e RX_n e tentar "reconstruir" o sinal codificado, identificá-lo e traduzi-lo para o sinal real.
+
+>**NOTA_02**: A conversão converte um par de bit, da codificação, em um único bit. Então talvez seja necessário utilizar a lógica de sincronia 2-FF, usando um registrador de deslocamento para RX e RX_n, tanto para manter a estabilidade, quanto para armazenar o par.
+
+>**NOTA_03**: A ideia é que a conversão ocorra o tempo todo, e o sinal decodificado vai sendo deslocado, adicionando os sinais atuais decodificados, até completar a palavra inteira.
+
+#### 3.1. Implementar o conversor MANCHESTER -> BIT + Testbench [✅FEITO]
+Submódulo necessário para reduzir a complexidade do módulo decodificador, contendo toda a lógica combinacional de conversão de um sinal codificado de 2W bits, para um sinal decodificado de W, transformando cada par de bits (01 ou 10) em seu bit respectivo.
+
+>**NOTA_01**: Vou usar a mesma lógica do conversor bit2manchester, porém invertida. O conversor estará convertendo um sinal inteiro a todo momento, porém conforme o sinal vai sendo lido, o valor convertido vai ficando mais "correto", até ter sido completamente lido e convertido.
+
+### 4. Implementar Testbench Integrado (Codificador + Decodificador)
+Uma vez com cada módulo devidamente implementado e testado, fazer uma simulação da integração entre eles
+
+### 5. Implementar Fila de Transmissão (FIFO) + Testbench (fifo.sv)
 No módulo de topo, além dos blocos de codificação e decodificação, deve conter uma lógica de fila de trasmissão, onde o circuito armazena os dados que devem passar pelo par de codificação e decodificação. Essa fila pode possui uma frequência base de 1 a 100 MHz, o que ira interferir unicamente na escrita dos dados na fila. A leitura dos dados é demandada pelo codificador, seguindo seu próprio tempo. Portanto, a ideia é implementar uma FIFO compatível com frequência de escrita e leitura distintas, sem causar ruído (já foi feita em um desafio de aula)
 
-### 5. Implementar Módulo de Topo (milstd_1553.sv)
+### 6. Implementar Módulo de Topo (milstd_1553.sv)
 Módulo de topo que engloba todos os submódulos implementados e realiza toda a comunicação entre os blocos, para atender ao comportamento mínimo esperado. 
 
-### 6. DESAFIO 1: Melhor desempenho na presença de degeneração
+### 7. DESAFIO 1: Melhor desempenho na presença de degeneração
 capacidade de tolerar pequena distorção e ruído no sinal de entrada e variações pequenas na frequência dos clocks do codificador e decodificador - manchester tem uma transição no meio de cada símbolo para permitir a sincronização do decodificador -  será avaliado baseado em testbench do professor com distorção dos símbolos de entrada e ruído aleatório e desvios de frequência fornecida em "clk_m". 

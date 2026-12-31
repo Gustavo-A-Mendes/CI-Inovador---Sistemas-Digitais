@@ -1,19 +1,19 @@
 `timescale 1ns/1ps
 
 module tb_bit2manchester #(
-    parameter DW = 16,
+    parameter W = 16,
     parameter N = 4
 );
 
-    logic [(3*DW)-1:0]   vetor_teste [0:N-1];
+    logic [(3*W)-1:0]   vetor_teste [0:N-1];
 
-    logic   [DW-1:0]     bits_tb;
-    logic   [(2*DW)-1:0] manch_bits_tb, saida_esperada;
+    logic   [W-1:0]     bits_tb;
+    logic   [(2*W)-1:0] manch_bits_tb, saida_esperada;
 
     int errors = 0;
 
     // Módulo de teste:
-    bit2manchester #(.W(DW)) dut(
+    bit2manchester #(.W(W)) dut(
         .bits_i(bits_tb),
         .manch_bits_o(manch_bits_tb)
     );
@@ -29,8 +29,8 @@ module tb_bit2manchester #(
         /* verilator lint_off WIDTHXZEXPAND */
         for (int i = 0; i < N; i++) begin
         /* verilator lint_on WIDTHXZEXPAND */
-            bits_tb = vetor_teste[i][(2*DW) +: DW];
-            saida_esperada = vetor_teste[i][0 +: (2*DW)];
+            bits_tb = vetor_teste[i][(2*W) +: W];
+            saida_esperada = vetor_teste[i][0 +: (2*W)];
 
             #40;
 

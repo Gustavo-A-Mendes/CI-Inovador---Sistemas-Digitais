@@ -12,7 +12,7 @@ VL_ATTR_COLD void Vtb_bit2manchester___024root__trace_init_sub__TOP__0(Vtb_bit2m
     const int c = vlSymsp->__Vm_baseCode;
     // Body
     tracep->pushPrefix("tb_bit2manchester", VerilatedTracePrefixType::SCOPE_MODULE);
-    tracep->declBus(c+14,0,"DW",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, false,-1, 31,0);
+    tracep->declBus(c+14,0,"W",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, false,-1, 31,0);
     tracep->declBus(c+15,0,"N",-1, VerilatedTraceSigDirection::NONE, VerilatedTraceSigKind::PARAMETER, VerilatedTraceSigType::LOGIC, false,-1, 31,0);
     tracep->pushPrefix("vetor_teste", VerilatedTracePrefixType::ARRAY_UNPACKED);
     for (int i = 0; i < 4; ++i) {
